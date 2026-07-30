@@ -1,10 +1,25 @@
 {
-  "name": "gymflow-api-function",
+  "name": "gymflow-api",
   "version": "1.0.0",
   "private": true,
   "main": "index.js",
   "scripts": {
-    "start": "node index.js",
-    "build": "npm run build --prefix ../../apps/api && cp -r ../../apps/api/dist/* . && cp ../../apps/api/package.json . && npm install --production"
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "bcryptjs": "^3.0.0",
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.10.0",
+    "uuid": "^11.0.0",
+    "zod": "^3.24.0"
   }
 }

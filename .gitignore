@@ -1,6 +1,9 @@
 node_modules
-dist
-build
+apps/*/dist
+apps/*/build
+# Catalyst deployment artifacts are committed intentionally
+!functions/gymflow-api/dist
+!web-client
 .next
 .turbo
 *.env

@@ -1,0 +1,10 @@
+{
+  "name": "gymflow-api-function",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "build": "npm run build --prefix ../../apps/api && cp -r ../../apps/api/dist/* . && cp ../../apps/api/package.json . && npm install --production"
+  }
+}

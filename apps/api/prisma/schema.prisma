@@ -1,0 +1,526 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ORG_ADMIN
+  BRANCH_OWNER
+  TRAINER
+  MEMBER
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  INACTIVE
+  EXPIRED
+  PAUSED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  UPI
+  NET_BANKING
+  WALLET
+}
+
+enum AttendanceMethod {
+  MANUAL
+  QR
+  BIOMETRIC
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+enum DayOfWeek {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+enum NotificationType {
+  ATTENDANCE
+  PAYMENT
+  SUBSCRIPTION
+  WORKOUT
+  ANNOUNCEMENT
+  COMMUNITY
+}
+
+enum MuscleGroup {
+  CHEST
+  BACK
+  SHOULDERS
+  ARMS
+  CORE
+  LEGS
+  GLUTES
+  FULL_BODY
+  CARDIO
+}
+
+enum PhotoType {
+  FRONT
+  SIDE
+  BACK
+}
+
+model Organization {
+  id            String    @id @default(uuid())
+  name          String
+  slug          String    @unique
+  logoUrl       String?
+  primaryColor  String?
+  timezone      String    @default("Asia/Kolkata")
+  country       String    @default("IN")
+  currency      String    @default("INR")
+  address       String?
+  phone         String?
+  email         String?
+  website       String?
+  taxId         String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  branches      Branch[]
+  users         User[]
+  plans         SubscriptionPlan[]
+  exercises     Exercise[]
+  workoutTemplates WorkoutTemplate[]
+  communityPosts   CommunityPost[]
+  announcements    Announcement[]
+  payments         Payment[]
+
+  @@map("organizations")
+}
+
+model Branch {
+  id          String    @id @default(uuid())
+  orgId       String
+  name        String
+  address     String
+  city        String
+  state       String
+  pincode     String
+  phone       String
+  email       String?
+  latitude    Float?
+  longitude   Float?
+  openTime    String?
+  closeTime   String?
+  workingDays DayOfWeek[]
+  capacity    Int?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  org              Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  users            User[]
+  attendance       AttendanceLog[]
+  subscriptions    MemberSubscription[]
+  payments         Payment[]
+  workoutSessions  WorkoutSession[]
+  plans            SubscriptionPlan[]   @relation("BranchPlans")
+
+  @@map("branches")
+}
+
+model User {
+  id               String    @id @default(uuid())
+  orgId            String
+  branchId         String?
+  email            String
+  phone            String?
+  passwordHash     String
+  firstName        String
+  lastName         String
+  role             Role      @default(MEMBER)
+  gender           Gender?
+  dateOfBirth      DateTime?
+  joinedAt         DateTime  @default(now())
+  isActive         Boolean   @default(true)
+  photoUrl         String?
+  emergencyContact String?
+  emergencyPhone   String?
+  bloodGroup       String?
+  height           Float?
+  weight           Float?
+  address          String?
+  city             String?
+  referralCode     String?   @unique
+  referredById     String?
+  fcmToken         String?
+  lastLoginAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  org              Organization      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  branch           Branch?           @relation(fields: [branchId], references: [id])
+  referredBy       User?             @relation("Referrals", fields: [referredById], references: [id])
+  referrals        User[]            @relation("Referrals")
+  refreshTokens    RefreshToken[]
+  attendance       AttendanceLog[]
+  subscriptions    MemberSubscription[]
+  workoutSessions  WorkoutSession[]
+  progressLogs     ProgressLog[]
+  transformationPhotos TransformationPhoto[]
+  payments         Payment[]
+  communityPosts   CommunityPost[]
+  communityComments CommunityComment[]
+  postReactions    PostReaction[]
+  notifications    Notification[]
+  trainerAssignments TrainerAssignment[]
+  traineeAssignments TrainerAssignment[] @relation("TraineeAssignments")
+
+  @@unique([email, orgId])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model TrainerAssignment {
+  id         String   @id @default(uuid())
+  trainerId  String
+  memberId   String
+  branchId   String
+  assignedAt DateTime @default(now())
+
+  trainer    User     @relation(fields: [trainerId], references: [id])
+  member     User     @relation("TraineeAssignments", fields: [memberId], references: [id])
+
+  @@unique([trainerId, memberId])
+  @@map("trainer_assignments")
+}
+
+model SubscriptionPlan {
+  id              String    @id @default(uuid())
+  orgId           String
+  name            String
+  description     String?
+  durationDays    Int
+  price           Float
+  features        String[]
+  maxFreeze       Int       @default(0)
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  org             Organization         @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  branches        Branch[]             @relation("BranchPlans")
+  subscriptions   MemberSubscription[]
+
+  @@map("subscription_plans")
+}
+
+model MemberSubscription {
+  id          String             @id @default(uuid())
+  memberId    String
+  planId      String
+  branchId    String
+  startDate   DateTime
+  endDate     DateTime
+  status      SubscriptionStatus @default(ACTIVE)
+  autoRenew   Boolean            @default(false)
+  freezeCount Int                @default(0)
+  frozenAt    DateTime?
+  frozenUntil DateTime?
+  notes       String?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  member      User               @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  plan        SubscriptionPlan   @relation(fields: [planId], references: [id])
+  branch      Branch             @relation(fields: [branchId], references: [id])
+  payments    Payment[]
+
+  @@map("member_subscriptions")
+}
+
+model AttendanceLog {
+  id          String           @id @default(uuid())
+  memberId    String
+  branchId    String
+  type        String
+  method      AttendanceMethod @default(MANUAL)
+  notes       String?
+  timestamp   DateTime         @default(now())
+  createdById String?
+
+  member      User             @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  branch      Branch           @relation(fields: [branchId], references: [id])
+
+  @@map("attendance_logs")
+}
+
+model Exercise {
+  id           String       @id @default(uuid())
+  name         String
+  description  String?
+  muscleGroup  MuscleGroup
+  equipment    String?
+  instructions String?
+  videoUrl     String?
+  imageUrl     String?
+  isCustom     Boolean      @default(false)
+  orgId        String?
+  createdAt    DateTime     @default(now())
+
+  org                  Organization?          @relation(fields: [orgId], references: [id])
+  workoutTemplateExercises WorkoutTemplateExercise[]
+  workoutSessionExercises  WorkoutSessionExercise[]
+
+  @@map("exercises")
+}
+
+model WorkoutTemplate {
+  id              String    @id @default(uuid())
+  orgId           String
+  trainerId       String?
+  name            String
+  description     String?
+  durationMinutes Int
+  tags            String[]
+  isPublic        Boolean   @default(false)
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  org             Organization              @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  exercises       WorkoutTemplateExercise[]
+  sessions        WorkoutSession[]
+
+  @@map("workout_templates")
+}
+
+model WorkoutTemplateExercise {
+  id          String   @id @default(uuid())
+  templateId  String
+  exerciseId  String
+  order       Int
+  sets        Json
+  notes       String?
+
+  template    WorkoutTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  exercise    Exercise        @relation(fields: [exerciseId], references: [id])
+
+  @@map("workout_template_exercises")
+}
+
+model WorkoutSession {
+  id              String    @id @default(uuid())
+  memberId        String
+  branchId        String
+  templateId      String?
+  trainerId       String?
+  startedAt       DateTime  @default(now())
+  completedAt     DateTime?
+  durationMinutes Int?
+  notes           String?
+  caloriesBurned  Int?
+  rating          Int?
+  createdAt       DateTime  @default(now())
+
+  member          User                     @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  branch          Branch                   @relation(fields: [branchId], references: [id])
+  template        WorkoutTemplate?         @relation(fields: [templateId], references: [id])
+  exercises       WorkoutSessionExercise[]
+
+  @@map("workout_sessions")
+}
+
+model WorkoutSessionExercise {
+  id         String   @id @default(uuid())
+  sessionId  String
+  exerciseId String
+  order      Int
+  sets       Json
+  notes      String?
+
+  session    WorkoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exercise   Exercise       @relation(fields: [exerciseId], references: [id])
+
+  @@map("workout_session_exercises")
+}
+
+model ProgressLog {
+  id              String    @id @default(uuid())
+  memberId        String
+  recordedAt      DateTime  @default(now())
+  weight          Float?
+  bodyFatPercent  Float?
+  muscleMassKg    Float?
+  chest           Float?
+  waist           Float?
+  hips            Float?
+  arms            Float?
+  thighs          Float?
+  calves          Float?
+  shoulders       Float?
+  bmi             Float?
+  notes           String?
+  createdById     String?
+  createdAt       DateTime  @default(now())
+
+  member          User      @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@map("progress_logs")
+}
+
+model TransformationPhoto {
+  id            String    @id @default(uuid())
+  memberId      String
+  photoUrl      String
+  type          PhotoType
+  takenAt       DateTime  @default(now())
+  weightAtTime  Float?
+  notes         String?
+
+  member        User      @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@map("transformation_photos")
+}
+
+model Payment {
+  id             String        @id @default(uuid())
+  orgId          String
+  branchId       String
+  memberId       String
+  subscriptionId String?
+  amount         Float
+  currency       String        @default("INR")
+  method         PaymentMethod @default(CASH)
+  status         PaymentStatus @default(PENDING)
+  referenceId    String?
+  gatewayOrderId String?
+  gatewayPaymentId String?
+  receiptUrl     String?
+  notes          String?
+  paidAt         DateTime?
+  createdById    String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  org            Organization       @relation(fields: [orgId], references: [id])
+  branch         Branch             @relation(fields: [branchId], references: [id])
+  member         User               @relation(fields: [memberId], references: [id])
+  subscription   MemberSubscription? @relation(fields: [subscriptionId], references: [id])
+
+  @@map("payments")
+}
+
+model CommunityPost {
+  id            String    @id @default(uuid())
+  authorId      String
+  orgId         String
+  branchId      String?
+  content       String
+  mediaUrls     String[]
+  likesCount    Int       @default(0)
+  commentsCount Int       @default(0)
+  isPinned      Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  author        User             @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  org           Organization     @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  comments      CommunityComment[]
+  reactions     PostReaction[]
+
+  @@map("community_posts")
+}
+
+model CommunityComment {
+  id        String    @id @default(uuid())
+  postId    String
+  authorId  String
+  content   String
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author    User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@map("community_comments")
+}
+
+model PostReaction {
+  id        String    @id @default(uuid())
+  postId    String
+  userId    String
+  type      String    @default("LIKE")
+  createdAt DateTime  @default(now())
+
+  post      CommunityPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+  @@map("post_reactions")
+}
+
+model Announcement {
+  id          String    @id @default(uuid())
+  orgId       String
+  branchId    String?
+  title       String
+  content     String
+  imageUrl    String?
+  isActive    Boolean   @default(true)
+  expiresAt   DateTime?
+  createdById String?
+  createdAt   DateTime  @default(now())
+
+  org         Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@map("announcements")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  body      String
+  data      Json?
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}

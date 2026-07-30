@@ -1,0 +1,19 @@
+{
+  "project_name": "gymflow",
+  "project_id": "",
+  "functions": {
+    "gymflow-api": {
+      "entry_file": "functions/gymflow-api/index.js",
+      "runtime": "nodejs18.x",
+      "timeout": 29,
+      "memory": 512,
+      "type": "Advanced IO"
+    }
+  },
+  "web_client": {
+    "gymflow-web": {
+      "dist": "web-client/gymflow-web",
+      "spa": true
+    }
+  }
+}

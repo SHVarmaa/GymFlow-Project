@@ -1,0 +1,51 @@
+name: Deploy to Catalyst
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'functions/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Build web
+        run: npm run build --workspace=apps/web
+        env:
+          VITE_API_URL: ${{ secrets.CATALYST_API_URL }}
+
+      - name: Copy web build to web-client
+        run: |
+          mkdir -p web-client/gymflow-web
+          cp -r apps/web/dist/* web-client/gymflow-web/
+
+      - name: Build API
+        run: npm run build --workspace=apps/api
+
+      - name: Copy API build to functions
+        run: |
+          mkdir -p functions/gymflow-api/dist
+          cp -r apps/api/dist/* functions/gymflow-api/dist/
+          cp apps/api/package.json functions/gymflow-api/
+          cd functions/gymflow-api && npm install --production
+
+      - name: Deploy to Catalyst
+        env:
+          CATALYST_TOKEN: ${{ secrets.CATALYST_TOKEN }}
+        run: |
+          npm install -g @zoho/catalyst-cli
+          catalyst deploy --token "$CATALYST_TOKEN" --project-id "${{ secrets.CATALYST_PROJECT_ID }}"

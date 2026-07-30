@@ -4,6 +4,7 @@ apps/*/build
 # Catalyst deployment artifacts are committed intentionally
 !functions/gymflow-api/dist
 !web-client
+!dist
 .next
 .turbo
 *.env

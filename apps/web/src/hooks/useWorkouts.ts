@@ -1,130 +1,97 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import toast from 'react-hot-toast';
-import api from '@/lib/api';
-import type {
-  WorkoutSession,
-  WorkoutTemplate,
-  Exercise,
-  PaginatedResponse,
-  PaginationParams,
-} from '@gymflow/shared';
+// Mock data hook — no API calls in demo mode
+import { MOCK_WORKOUT_SESSIONS, MOCK_TEMPLATES, MOCK_EXERCISES } from '@/lib/mockData';
+import type { WorkoutSession } from '@gymflow/shared';
 
-export function useWorkoutSessions(params: PaginationParams = {}) {
-  return useQuery({
-    queryKey: ['workouts', 'sessions', params],
-    queryFn: async () => {
-      const { data } = await api.get<{ data: PaginatedResponse<WorkoutSession> }>(
-        '/workouts/sessions',
-        { params }
-      );
-      return data.data;
-    },
-  });
+interface SessionParams {
+  page?: number;
+  limit?: number;
 }
 
-export function useWorkoutTemplates(params: PaginationParams = {}) {
-  return useQuery({
-    queryKey: ['workouts', 'templates', params],
-    queryFn: async () => {
-      const { data } = await api.get<{ data: WorkoutTemplate[] }>('/workouts/templates', {
-        params,
-      });
-      return data.data;
-    },
-  });
+interface TemplateParams {
+  search?: string;
+  page?: number;
+  limit?: number;
+}
+
+export function useWorkoutSessions(params: SessionParams = {}) {
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 20;
+  const total = MOCK_WORKOUT_SESSIONS.length;
+  const data = MOCK_WORKOUT_SESSIONS.slice((page - 1) * limit, page * limit);
+  return { data: { data, total, page, pageSize: limit }, isLoading: false, error: null };
+}
+
+export function useWorkoutTemplates(params: TemplateParams = {}) {
+  let data = [...MOCK_TEMPLATES];
+  if (params.search) {
+    const q = params.search.toLowerCase();
+    data = data.filter((t) => t.name.toLowerCase().includes(q));
+  }
+  return { data, isLoading: false, error: null };
 }
 
 export function useExercises(search?: string) {
-  return useQuery({
-    queryKey: ['exercises', search],
-    queryFn: async () => {
-      const { data } = await api.get<{ data: Exercise[] }>('/exercises', {
-        params: { search },
-      });
-      return data.data;
-    },
-  });
+  let data = [...MOCK_EXERCISES];
+  if (search) {
+    const q = search.toLowerCase();
+    data = data.filter((e) => e.name.toLowerCase().includes(q));
+  }
+  return { data, isLoading: false, error: null };
 }
 
 export function useCreateTemplate() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: Omit<WorkoutTemplate, 'id' | 'orgId'>) => {
-      const { data } = await api.post<{ data: WorkoutTemplate }>('/workouts/templates', input);
-      return data.data;
+  return {
+    mutate: (_input: unknown, opts?: { onSuccess?: () => void }) => {
+      opts?.onSuccess?.();
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['workouts', 'templates'] });
-      toast.success('Template created successfully');
-    },
-    onError: () => toast.error('Failed to create template'),
-  });
+    isPending: false,
+  };
 }
 
 export function useUpdateTemplate() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ id, ...input }: Partial<WorkoutTemplate> & { id: string }) => {
-      const { data } = await api.patch<{ data: WorkoutTemplate }>(
-        `/workouts/templates/${id}`,
-        input
-      );
-      return data.data;
+  return {
+    mutate: (_input: unknown, opts?: { onSuccess?: () => void }) => {
+      opts?.onSuccess?.();
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['workouts', 'templates'] });
-      toast.success('Template updated');
-    },
-    onError: () => toast.error('Failed to update template'),
-  });
+    isPending: false,
+  };
 }
 
 export function useDeleteTemplate() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (id: string) => {
-      await api.delete(`/workouts/templates/${id}`);
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['workouts', 'templates'] });
-      toast.success('Template deleted');
-    },
-    onError: () => toast.error('Failed to delete template'),
-  });
+  return {
+    mutate: (_id: string) => {},
+    isPending: false,
+  };
 }
 
 export function useStartWorkout() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: { templateId?: string; branchId: string }) => {
-      const { data } = await api.post<{ data: WorkoutSession }>('/workouts/sessions', input);
-      return data.data;
+  return {
+    mutate: (
+      _input: { templateId?: string; branchId: string },
+      opts?: { onSuccess?: (session: WorkoutSession) => void }
+    ) => {
+      const session: WorkoutSession = {
+        id: `ws-live-${Date.now()}`,
+        memberId: '3',
+        templateId: _input.templateId,
+        startedAt: new Date().toISOString(),
+        completedAt: undefined,
+        durationMinutes: undefined,
+        caloriesBurned: undefined,
+        exercises: [],
+        notes: undefined,
+      } as unknown as WorkoutSession;
+      opts?.onSuccess?.(session);
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['workouts', 'sessions'] });
-      toast.success('Workout started');
-    },
-    onError: () => toast.error('Failed to start workout'),
-  });
+    isPending: false,
+  };
 }
 
 export function useCompleteWorkout() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async ({
-      id,
-      ...input
-    }: Partial<WorkoutSession> & { id: string }) => {
-      const { data } = await api.patch<{ data: WorkoutSession }>(
-        `/workouts/sessions/${id}/complete`,
-        input
-      );
-      return data.data;
+  return {
+    mutate: (_input: unknown, opts?: { onSuccess?: () => void }) => {
+      opts?.onSuccess?.();
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['workouts', 'sessions'] });
-      toast.success('Workout completed!');
-    },
-    onError: () => toast.error('Failed to complete workout'),
-  });
+    isPending: false,
+  };
 }

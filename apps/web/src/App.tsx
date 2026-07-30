@@ -3,10 +3,8 @@ import { AnimatePresence } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import { useAuthStore } from '@/stores/authStore';
-import type { Role } from '@gymflow/shared';
 
-import Login from '@/pages/auth/Login';
-import Register from '@/pages/auth/Register';
+import DemoLanding from '@/pages/demo/DemoLanding';
 import Dashboard from '@/pages/dashboard/Dashboard';
 import Attendance from '@/pages/attendance/Attendance';
 import Members from '@/pages/members/Members';
@@ -21,25 +19,9 @@ import Community from '@/pages/community/Community';
 import Reports from '@/pages/reports/Reports';
 import Settings from '@/pages/settings/Settings';
 
-function RequireAuth({ children, roles }: { children: React.ReactNode; roles?: Role[] }) {
-  const { isAuthenticated, user } = useAuthStore();
-  const location = useLocation();
-
-  if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  if (roles && user && !roles.includes(user.role)) {
-    return <Navigate to="/" replace />;
-  }
-
-  return <>{children}</>;
-}
-
-function PublicOnly({ children }: { children: React.ReactNode }) {
+function RootRedirect() {
   const { isAuthenticated } = useAuthStore();
-  if (isAuthenticated) return <Navigate to="/" replace />;
-  return <>{children}</>;
+  return <Navigate to={isAuthenticated ? '/dashboard' : '/demo'} replace />;
 }
 
 export default function App() {
@@ -48,100 +30,28 @@ export default function App() {
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
-        <Route
-          path="/login"
-          element={
-            <PublicOnly>
-              <Login />
-            </PublicOnly>
-          }
-        />
-        <Route
-          path="/register"
-          element={
-            <PublicOnly>
-              <Register />
-            </PublicOnly>
-          }
-        />
+        {/* Root redirect */}
+        <Route path="/" element={<RootRedirect />} />
 
-        <Route
-          element={
-            <RequireAuth>
-              <Layout />
-            </RequireAuth>
-          }
-        >
-          <Route index element={<Dashboard />} />
+        {/* Demo landing — role selector */}
+        <Route path="/demo" element={<DemoLanding />} />
+
+        {/* All app routes — no auth guard, DemoBar handles role switching */}
+        <Route element={<Layout />}>
+          <Route path="dashboard" element={<Dashboard />} />
           <Route path="attendance" element={<Attendance />} />
-          <Route
-            path="members"
-            element={
-              <RequireAuth roles={['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER', 'TRAINER']}>
-                <Members />
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="members/:memberId"
-            element={
-              <RequireAuth roles={['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER', 'TRAINER']}>
-                <MemberProfile />
-              </RequireAuth>
-            }
-          />
+          <Route path="members" element={<Members />} />
+          <Route path="members/:memberId" element={<MemberProfile />} />
           <Route path="workouts" element={<Workouts />} />
-          <Route
-            path="workouts/templates"
-            element={
-              <RequireAuth roles={['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER', 'TRAINER']}>
-                <Templates />
-              </RequireAuth>
-            }
-          />
+          <Route path="workouts/templates" element={<Templates />} />
           <Route path="progress" element={<Progress />} />
           <Route path="transformation" element={<Transformation />} />
-          <Route
-            path="subscriptions"
-            element={
-              <RequireAuth roles={['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER']}>
-                <Subscriptions />
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="payments"
-            element={
-              <RequireAuth roles={['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER']}>
-                <Payments />
-              </RequireAuth>
-            }
-          />
+          <Route path="subscriptions" element={<Subscriptions />} />
+          <Route path="payments" element={<Payments />} />
           <Route path="community" element={<Community />} />
-          <Route
-            path="reports"
-            element={
-              <RequireAuth roles={['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER']}>
-                <Reports />
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="settings"
-            element={
-              <RequireAuth roles={['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER']}>
-                <Settings />
-              </RequireAuth>
-            }
-          />
-          <Route
-            path="trainers"
-            element={
-              <RequireAuth roles={['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER']}>
-                <Members />
-              </RequireAuth>
-            }
-          />
+          <Route path="reports" element={<Reports />} />
+          <Route path="settings" element={<Settings />} />
+          <Route path="trainers" element={<Members />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

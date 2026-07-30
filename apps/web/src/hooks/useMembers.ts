@@ -1,80 +1,69 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import toast from 'react-hot-toast';
-import api from '@/lib/api';
-import type { User, PaginatedResponse, PaginationParams } from '@gymflow/shared';
+// Mock data hook — no API calls in demo mode
+import { MOCK_MEMBERS } from '@/lib/mockData';
+import type { User } from '@gymflow/shared';
 
-interface MemberParams extends PaginationParams {
+interface MemberParams {
   role?: string;
   isActive?: boolean;
+  search?: string;
+  page?: number;
+  limit?: number;
 }
 
-type CreateMemberInput = Omit<User, 'id' | 'orgId' | 'joinedAt' | 'isActive'> & {
-  password: string;
-  branchId: string;
-};
-
 export function useMembers(params: MemberParams = {}) {
-  return useQuery({
-    queryKey: ['members', params],
-    queryFn: async () => {
-      const { data } = await api.get<{ data: PaginatedResponse<User> }>('/members', { params });
-      return data.data;
-    },
-  });
+  let filtered = [...MOCK_MEMBERS];
+
+  if (params.isActive !== undefined) {
+    filtered = filtered.filter((m) => m.isActive === params.isActive);
+  }
+  if (params.search) {
+    const q = params.search.toLowerCase();
+    filtered = filtered.filter(
+      (m) =>
+        m.firstName.toLowerCase().includes(q) ||
+        m.lastName.toLowerCase().includes(q) ||
+        m.email.toLowerCase().includes(q)
+    );
+  }
+
+  const total = filtered.length;
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 20;
+  const data = filtered.slice((page - 1) * limit, page * limit);
+
+  return {
+    data: { data, total, page, pageSize: limit },
+    isLoading: false,
+    error: null,
+  };
 }
 
 export function useMember(id: string) {
-  return useQuery({
-    queryKey: ['members', id],
-    queryFn: async () => {
-      const { data } = await api.get<{ data: User }>(`/members/${id}`);
-      return data.data;
-    },
-    enabled: !!id,
-  });
+  const member = MOCK_MEMBERS.find((m) => m.id === id) ?? MOCK_MEMBERS[0];
+  return { data: member as User, isLoading: false, error: null };
 }
 
 export function useCreateMember() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: CreateMemberInput) => {
-      const { data } = await api.post<{ data: User }>('/members', input);
-      return data.data;
+  return {
+    mutate: (_input: unknown, opts?: { onSuccess?: () => void }) => {
+      opts?.onSuccess?.();
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['members'] });
-      toast.success('Member created successfully');
-    },
-    onError: () => toast.error('Failed to create member'),
-  });
+    isPending: false,
+  };
 }
 
 export function useUpdateMember() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ id, ...input }: Partial<User> & { id: string }) => {
-      const { data } = await api.patch<{ data: User }>(`/members/${id}`, input);
-      return data.data;
+  return {
+    mutate: (_input: unknown, opts?: { onSuccess?: () => void }) => {
+      opts?.onSuccess?.();
     },
-    onSuccess: (_, vars) => {
-      qc.invalidateQueries({ queryKey: ['members'] });
-      qc.invalidateQueries({ queryKey: ['members', vars.id] });
-      toast.success('Member updated successfully');
-    },
-    onError: () => toast.error('Failed to update member'),
-  });
+    isPending: false,
+  };
 }
 
 export function useDeactivateMember() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (id: string) => {
-      await api.patch(`/members/${id}/deactivate`);
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['members'] });
-      toast.success('Member deactivated');
-    },
-    onError: () => toast.error('Failed to deactivate member'),
-  });
+  return {
+    mutate: (_id: string) => {},
+    isPending: false,
+  };
 }

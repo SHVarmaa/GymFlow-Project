@@ -1,71 +1,44 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import toast from 'react-hot-toast';
-import api from '@/lib/api';
-import type { Payment, PaginatedResponse, PaginationParams, PaymentMethod } from '@gymflow/shared';
+// Mock data hook — no API calls in demo mode
+import { MOCK_PAYMENTS, MOCK_PAYMENT_STATS } from '@/lib/mockData';
+import type { Payment, PaymentMethod } from '@gymflow/shared';
 
-interface PaymentParams extends PaginationParams {
+interface PaymentParams {
+  page?: number;
+  limit?: number;
   status?: string;
   memberId?: string;
-  startDate?: string;
-  endDate?: string;
 }
 
 export function usePayments(params: PaymentParams = {}) {
-  return useQuery({
-    queryKey: ['payments', params],
-    queryFn: async () => {
-      const { data } = await api.get<{ data: PaginatedResponse<Payment> }>('/payments', {
-        params,
-      });
-      return data.data;
-    },
-  });
+  let data = [...MOCK_PAYMENTS] as Payment[];
+  if (params.status) data = data.filter((p) => p.status === params.status);
+  if (params.memberId) data = data.filter((p) => p.memberId === params.memberId);
+  const total = data.length;
+  const page = params.page ?? 1;
+  const limit = params.limit ?? 20;
+  const paged = data.slice((page - 1) * limit, page * limit);
+  return { data: { data: paged, total, page, pageSize: limit }, isLoading: false, error: null };
 }
 
-export function usePaymentSummary(period: 'day' | 'month' | 'year' = 'month') {
-  return useQuery({
-    queryKey: ['payments', 'summary', period],
-    queryFn: async () => {
-      const { data } = await api.get<{
-        data: { today: number; month: number; year: number };
-      }>('/payments/summary', { params: { period } });
-      return data.data;
-    },
-  });
+export function usePaymentSummary(_period?: string) {
+  return { data: MOCK_PAYMENT_STATS, isLoading: false, error: null };
 }
 
 export function useRecordPayment() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (input: {
-      memberId: string;
-      amount: number;
-      method: PaymentMethod;
-      subscriptionId?: string;
-      notes?: string;
-    }) => {
-      const { data } = await api.post<{ data: Payment }>('/payments', input);
-      return data.data;
+  return {
+    mutate: (
+      _input: { memberId: string; amount: number; method: PaymentMethod; notes?: string },
+      opts?: { onSuccess?: () => void }
+    ) => {
+      opts?.onSuccess?.();
     },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['payments'] });
-      toast.success('Payment recorded successfully');
-    },
-    onError: () => toast.error('Failed to record payment'),
-  });
+    isPending: false,
+  };
 }
 
 export function useRefundPayment() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (id: string) => {
-      const { data } = await api.post<{ data: Payment }>(`/payments/${id}/refund`);
-      return data.data;
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['payments'] });
-      toast.success('Payment refunded');
-    },
-    onError: () => toast.error('Failed to refund payment'),
-  });
+  return {
+    mutate: (_id: string) => {},
+    isPending: false,
+  };
 }

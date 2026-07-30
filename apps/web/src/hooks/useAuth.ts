@@ -2,7 +2,7 @@ import { useAuthStore } from '@/stores/authStore';
 import type { Role } from '@gymflow/shared';
 
 export function useAuth() {
-  const { user, isAuthenticated, login, logout, updateUser } = useAuthStore();
+  const { user, isAuthenticated, logout, updateUser } = useAuthStore();
 
   const isAdmin = user?.role === 'SUPER_ADMIN' || user?.role === 'ORG_ADMIN';
   const isBranchOwner = user?.role === 'BRANCH_OWNER';
@@ -27,7 +27,6 @@ export function useAuth() {
     hasManagementAccess,
     hasTrainerAccess,
     isAuthorized,
-    login,
     logout,
     updateUser,
   };

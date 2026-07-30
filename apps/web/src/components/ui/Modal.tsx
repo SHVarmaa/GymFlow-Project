@@ -26,7 +26,7 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
           <Dialog.Portal forceMount>
             <Dialog.Overlay asChild>
               <motion.div
-                className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+                className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -35,7 +35,7 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
             </Dialog.Overlay>
             <Dialog.Content asChild>
               <motion.div
-                className={`fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] ${sizes[size]} -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-surface-900 border border-white/10 shadow-glass p-6 focus:outline-none`}
+                className={`fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] ${sizes[size]} -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white border border-gray-200 shadow-xl p-6 focus:outline-none`}
                 initial={{ opacity: 0, scale: 0.95, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -44,12 +44,12 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
                 <div className="flex items-start justify-between mb-5">
                   <div>
                     {title && (
-                      <Dialog.Title className="text-lg font-semibold text-white">
+                      <Dialog.Title className="text-lg font-semibold text-gray-900">
                         {title}
                       </Dialog.Title>
                     )}
                     {description && (
-                      <Dialog.Description className="mt-1 text-sm text-gray-400">
+                      <Dialog.Description className="mt-1 text-sm text-gray-500">
                         {description}
                       </Dialog.Description>
                     )}
@@ -57,7 +57,7 @@ export function Modal({ open, onClose, title, description, children, size = 'md'
                   <Dialog.Close asChild>
                     <button
                       onClick={onClose}
-                      className="ml-4 rounded-lg p-1.5 text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+                      className="ml-4 rounded-lg p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
                     >
                       <X className="h-4 w-4" />
                     </button>

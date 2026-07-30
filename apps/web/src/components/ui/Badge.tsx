@@ -17,16 +17,29 @@ type BadgeVariant =
   | 'default';
 
 const variantStyles: Record<BadgeVariant, string> = {
-  active: 'bg-accent-500/15 text-accent-400 border-accent-500/30',
-  inactive: 'bg-gray-500/15 text-gray-400 border-gray-500/30',
-  expired: 'bg-red-500/15 text-red-400 border-red-500/30',
-  paused: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30',
-  cancelled: 'bg-gray-500/15 text-gray-500 border-gray-500/30',
-  pending: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30',
-  success: 'bg-accent-500/15 text-accent-400 border-accent-500/30',
-  failed: 'bg-red-500/15 text-red-400 border-red-500/30',
-  refunded: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
-  default: 'bg-surface-700 text-gray-300 border-white/10',
+  active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  inactive: 'bg-gray-100 text-gray-600 border-gray-200',
+  expired: 'bg-red-50 text-red-700 border-red-200',
+  paused: 'bg-amber-50 text-amber-700 border-amber-200',
+  cancelled: 'bg-gray-100 text-gray-500 border-gray-200',
+  pending: 'bg-amber-50 text-amber-700 border-amber-200',
+  success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  failed: 'bg-red-50 text-red-700 border-red-200',
+  refunded: 'bg-purple-50 text-purple-700 border-purple-200',
+  default: 'bg-gray-100 text-gray-600 border-gray-200',
+};
+
+const dotColors: Record<BadgeVariant, string> = {
+  active: 'bg-emerald-500',
+  inactive: 'bg-gray-400',
+  expired: 'bg-red-500',
+  paused: 'bg-amber-500',
+  cancelled: 'bg-gray-400',
+  pending: 'bg-amber-500',
+  success: 'bg-emerald-500',
+  failed: 'bg-red-500',
+  refunded: 'bg-purple-500',
+  default: 'bg-gray-400',
 };
 
 const statusMap: Record<SubscriptionStatus | PaymentStatus | string, BadgeVariant> = {
@@ -62,18 +75,7 @@ export function Badge({ status, variant, label, className, dot = false }: BadgeP
       )}
     >
       {dot && (
-        <span
-          className={cn(
-            'h-1.5 w-1.5 rounded-full',
-            resolvedVariant === 'active' || resolvedVariant === 'success'
-              ? 'bg-accent-400'
-              : resolvedVariant === 'expired' || resolvedVariant === 'failed'
-              ? 'bg-red-400'
-              : resolvedVariant === 'pending' || resolvedVariant === 'paused'
-              ? 'bg-yellow-400'
-              : 'bg-gray-400'
-          )}
-        />
+        <span className={cn('h-1.5 w-1.5 rounded-full', dotColors[resolvedVariant])} />
       )}
       {displayLabel.charAt(0) + displayLabel.slice(1).toLowerCase()}
     </span>

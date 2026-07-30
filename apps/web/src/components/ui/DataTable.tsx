@@ -34,7 +34,7 @@ function SkeletonRow({ cols }: { cols: number }) {
     <tr>
       {Array.from({ length: cols }).map((_, i) => (
         <td key={i} className="px-4 py-3">
-          <div className="h-4 rounded bg-surface-800 animate-pulse" style={{ width: `${60 + Math.random() * 30}%` }} />
+          <div className="h-4 rounded bg-gray-100 animate-pulse" style={{ width: `${60 + (i * 17) % 30}%` }} />
         </td>
       ))}
     </tr>
@@ -68,15 +68,15 @@ export function DataTable<T>({
 
   return (
     <div className="flex flex-col gap-0">
-      <div className="overflow-x-auto rounded-2xl border border-white/8">
+      <div className="overflow-x-auto rounded-xl border border-gray-100 shadow-sm">
         <table className="w-full border-collapse">
           <thead>
-            <tr className="border-b border-white/8 bg-surface-950/50">
+            <tr className="border-b border-gray-100 bg-gray-50">
               {columns.map((col) => (
                 <th
                   key={String(col.key)}
                   className={cn(
-                    'px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500',
+                    'px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500',
                     col.align === 'center' && 'text-center',
                     col.align === 'right' && 'text-right',
                     col.width
@@ -85,7 +85,7 @@ export function DataTable<T>({
                   {col.sortable ? (
                     <button
                       onClick={() => handleSort(String(col.key))}
-                      className="flex items-center gap-1 hover:text-gray-300 transition-colors"
+                      className="flex items-center gap-1 hover:text-gray-700 transition-colors"
                     >
                       {col.header}
                       {sortKey === String(col.key) ? (
@@ -105,7 +105,7 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="bg-white divide-y divide-gray-100">
             {loading
               ? Array.from({ length: 5 }).map((_, i) => (
                   <SkeletonRow key={i} cols={columns.length} />
@@ -113,7 +113,7 @@ export function DataTable<T>({
               : data.length === 0
               ? (
                 <tr>
-                  <td colSpan={columns.length} className="px-4 py-16 text-center text-gray-500">
+                  <td colSpan={columns.length} className="px-4 py-16 text-center text-gray-400">
                     {emptyMessage}
                   </td>
                 </tr>
@@ -124,14 +124,14 @@ export function DataTable<T>({
                     onClick={() => onRowClick?.(row)}
                     className={cn(
                       'transition-colors',
-                      onRowClick && 'cursor-pointer hover:bg-white/3'
+                      onRowClick && 'cursor-pointer hover:bg-gray-50'
                     )}
                   >
                     {columns.map((col) => (
                       <td
                         key={String(col.key)}
                         className={cn(
-                          'px-4 py-3 text-sm text-gray-300',
+                          'px-4 py-3 text-sm text-gray-700',
                           col.align === 'center' && 'text-center',
                           col.align === 'right' && 'text-right'
                         )}
@@ -162,7 +162,7 @@ export function DataTable<T>({
             >
               Prev
             </Button>
-            <span className="text-sm text-gray-400">
+            <span className="text-sm text-gray-500">
               {page} / {totalPages}
             </span>
             <Button

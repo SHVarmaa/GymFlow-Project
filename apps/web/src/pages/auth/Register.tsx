@@ -37,7 +37,7 @@ export default function Register() {
     },
     onSuccess: (data) => {
       setAuth.updateUser(data.user);
-      toast.success('Organisation created! Welcome to GymFlow.');
+      toast.success('Organisation created! Welcome to GetFit.');
       navigate('/', { replace: true });
     },
     onError: (err: unknown) => {
@@ -66,7 +66,7 @@ export default function Register() {
             <Zap className="h-7 w-7 text-white" />
           </div>
           <h1 className="text-2xl font-bold text-white">Create your gym</h1>
-          <p className="mt-1 text-sm text-gray-400">Set up your GymFlow organisation in 3 steps</p>
+          <p className="mt-1 text-sm text-gray-400">Set up your GetFit organisation in 3 steps</p>
         </div>
 
         <div className="mb-6 flex items-center justify-center gap-3">

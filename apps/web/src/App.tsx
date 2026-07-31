@@ -18,6 +18,8 @@ import Payments from '@/pages/payments/Payments';
 import Community from '@/pages/community/Community';
 import Reports from '@/pages/reports/Reports';
 import Settings from '@/pages/settings/Settings';
+import MyClients from '@/pages/trainers/MyClients';
+import Trainers from '@/pages/trainers/Trainers';
 
 function RootRedirect() {
   const { isAuthenticated } = useAuthStore();
@@ -51,7 +53,9 @@ export default function App() {
           <Route path="community" element={<Community />} />
           <Route path="reports" element={<Reports />} />
           <Route path="settings" element={<Settings />} />
-          <Route path="trainers" element={<Members />} />
+          {/* Trainer routes */}
+          <Route path="trainers/my-clients" element={<MyClients />} />
+          <Route path="trainers" element={<Trainers />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

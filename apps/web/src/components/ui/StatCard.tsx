@@ -38,7 +38,7 @@ export function StatCard({
 }: StatCardProps) {
   if (loading) {
     return (
-      <div className="rounded-2xl bg-white border border-gray-100 shadow-sm p-5 animate-pulse">
+      <div className="rounded-2xl bg-white border border-gray-200 shadow-sm p-5 animate-pulse">
         <div className="flex items-center justify-between mb-4">
           <div className="h-11 w-11 rounded-xl bg-gray-100" />
           <div className="h-4 w-16 rounded bg-gray-100" />
@@ -56,7 +56,7 @@ export function StatCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.08, duration: 0.4 }}
-      className="rounded-2xl bg-white border border-gray-100 shadow-sm p-5 hover:shadow-md transition-all duration-300"
+      className="rounded-2xl bg-white border border-gray-200 shadow-sm p-5 hover:shadow-md transition-all duration-300"
     >
       <div className="flex items-start justify-between mb-4">
         <div className={cn('flex h-11 w-11 items-center justify-center rounded-xl', iconColors[iconColor])}>

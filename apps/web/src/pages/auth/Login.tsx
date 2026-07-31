@@ -52,7 +52,7 @@ export default function Login() {
             <Zap className="h-7 w-7 text-white" />
           </div>
           <h1 className="text-2xl font-bold text-white">Welcome back</h1>
-          <p className="mt-1 text-sm text-gray-400">Sign in to your GymFlow account</p>
+          <p className="mt-1 text-sm text-gray-400">Sign in to your GetFit account</p>
         </div>
 
         <div className="rounded-2xl bg-surface-900 border border-white/8 p-6 shadow-glass">

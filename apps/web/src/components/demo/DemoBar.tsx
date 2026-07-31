@@ -3,7 +3,7 @@ import { useAuthStore, type DemoRole } from '@/stores/authStore';
 import { LogOut } from 'lucide-react';
 
 const ROLE_CONFIG: { key: DemoRole; label: string; badge: string }[] = [
-  { key: 'admin', label: 'Admin', badge: 'bg-orange-200 text-orange-900' },
+  { key: 'admin', label: 'Admin', badge: 'bg-blue-200 text-blue-900' },
   { key: 'trainer', label: 'Trainer', badge: 'bg-green-200 text-green-900' },
   { key: 'member', label: 'Member', badge: 'bg-purple-200 text-purple-900' },
 ];
@@ -29,11 +29,11 @@ export function DemoBar() {
   };
 
   return (
-    <div className="flex h-10 shrink-0 items-center justify-between gap-2 bg-orange-500 px-3 z-20">
+    <div className="flex h-10 shrink-0 items-center justify-between gap-2 bg-blue-600 px-3 z-20">
       {/* Left */}
       <div className="flex items-center gap-2 min-w-0">
-        <span className="text-sm">🔥</span>
-        <span className="text-xs font-bold text-white hidden sm:inline">GymFlow Demo</span>
+        <span className="text-sm">💪</span>
+        <span className="text-xs font-bold text-white hidden sm:inline">GetFit Demo</span>
         {demoRole && (
           <>
             <span className="text-white/50 text-xs hidden sm:inline">|</span>
@@ -52,8 +52,8 @@ export function DemoBar() {
             onClick={() => handleRoleSwitch(r.key)}
             className={`px-3 py-0.5 rounded-full text-xs font-semibold transition-all ${
               demoRole === r.key
-                ? 'bg-white text-orange-600 shadow-sm'
-                : 'bg-orange-400 text-white hover:bg-orange-300'
+                ? 'bg-white text-blue-600 shadow-sm'
+                : 'bg-blue-500 text-white hover:bg-blue-400'
             }`}
           >
             {r.label}

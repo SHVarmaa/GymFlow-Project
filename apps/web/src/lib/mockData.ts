@@ -18,91 +18,105 @@ import type {
 export const MOCK_USERS = {
   admin: {
     id: '1',
-    firstName: 'Arjun',
-    lastName: 'Sharma',
-    email: 'admin@fitzone.in',
+    firstName: 'Alex',
+    lastName: '',
+    email: 'admin@getfit.app',
     role: 'ORG_ADMIN' as const,
     orgId: 'org1',
     branchId: 'branch1',
     joinedAt: '2023-01-15T00:00:00.000Z',
     isActive: true,
     photoUrl: undefined,
-    phone: '+91 98765 43210',
+    phone: '+1 555 000 0001',
     height: 175,
     weight: 78,
     bloodGroup: 'B+',
     gender: 'MALE' as const,
     dateOfBirth: '1985-06-12T00:00:00.000Z',
-    emergencyContact: '+91 98765 43211',
+    emergencyContact: '+1 555 000 0002',
   } as unknown as User,
   trainer: {
     id: '2',
-    firstName: 'Priya',
-    lastName: 'Nair',
-    email: 'priya@fitzone.in',
+    firstName: 'Sam',
+    lastName: '',
+    email: 'sam@getfit.app',
     role: 'TRAINER' as const,
     orgId: 'org1',
     branchId: 'branch1',
     joinedAt: '2023-03-20T00:00:00.000Z',
     isActive: true,
     photoUrl: undefined,
-    phone: '+91 87654 32109',
-    height: 162,
-    weight: 58,
+    phone: '+1 555 000 0003',
+    height: 170,
+    weight: 68,
     bloodGroup: 'O+',
-    gender: 'FEMALE' as const,
+    gender: 'MALE' as const,
     dateOfBirth: '1992-09-05T00:00:00.000Z',
-    emergencyContact: '+91 87654 32110',
+    emergencyContact: '+1 555 000 0004',
   } as unknown as User,
   member: {
     id: '3',
-    firstName: 'Rahul',
-    lastName: 'Verma',
-    email: 'rahul@fitzone.in',
+    firstName: 'Jordan',
+    lastName: '',
+    email: 'jordan@getfit.app',
     role: 'MEMBER' as const,
     orgId: 'org1',
     branchId: 'branch1',
     joinedAt: '2023-08-01T00:00:00.000Z',
     isActive: true,
     photoUrl: undefined,
-    phone: '+91 76543 21098',
+    phone: '+1 555 000 0005',
     height: 178,
-    weight: 82,
+    weight: 85,
     bloodGroup: 'A+',
     gender: 'MALE' as const,
     dateOfBirth: '1995-03-22T00:00:00.000Z',
-    emergencyContact: '+91 76543 21099',
+    emergencyContact: '+1 555 000 0006',
   } as unknown as User,
 };
 
 // ─── Members ─────────────────────────────────────────────────────────────────
 
 export const MOCK_MEMBERS: User[] = [
-  { id: '3', firstName: 'Rahul', lastName: 'Verma', email: 'rahul@fitzone.in', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-08-01T00:00:00.000Z', isActive: true, phone: '+91 76543 21098', height: 178, weight: 82, bloodGroup: 'A+', gender: 'MALE', dateOfBirth: '1995-03-22T00:00:00.000Z', emergencyContact: '+91 76543 21099' },
-  { id: '4', firstName: 'Sneha', lastName: 'Patel', email: 'sneha@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-09-10T00:00:00.000Z', isActive: true, phone: '+91 91234 56789', height: 158, weight: 56, bloodGroup: 'A-', gender: 'FEMALE', dateOfBirth: '1998-11-14T00:00:00.000Z', emergencyContact: '+91 91234 56790' },
-  { id: '5', firstName: 'Vikram', lastName: 'Singh', email: 'vikram@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-07-22T00:00:00.000Z', isActive: true, phone: '+91 82345 67890', height: 183, weight: 90, bloodGroup: 'B-', gender: 'MALE', dateOfBirth: '1990-05-30T00:00:00.000Z', emergencyContact: '+91 82345 67891' },
-  { id: '6', firstName: 'Kavya', lastName: 'Reddy', email: 'kavya@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-01-05T00:00:00.000Z', isActive: true, phone: '+91 73456 78901', height: 163, weight: 60, bloodGroup: 'O-', gender: 'FEMALE', dateOfBirth: '1997-02-18T00:00:00.000Z', emergencyContact: '+91 73456 78902' },
-  { id: '7', firstName: 'Aditya', lastName: 'Kumar', email: 'aditya@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-02-14T00:00:00.000Z', isActive: false, phone: '+91 64567 89012', height: 170, weight: 68, bloodGroup: 'AB+', gender: 'MALE', dateOfBirth: '1993-08-08T00:00:00.000Z', emergencyContact: '+91 64567 89013' },
-  { id: '8', firstName: 'Meera', lastName: 'Iyer', email: 'meera@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-11-30T00:00:00.000Z', isActive: true, phone: '+91 55678 90123', height: 155, weight: 50, bloodGroup: 'B+', gender: 'FEMALE', dateOfBirth: '2000-12-25T00:00:00.000Z', emergencyContact: '+91 55678 90124' },
-  { id: '9', firstName: 'Rohan', lastName: 'Gupta', email: 'rohan@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-03-01T00:00:00.000Z', isActive: true, phone: '+91 46789 01234', height: 176, weight: 75, bloodGroup: 'O+', gender: 'MALE', dateOfBirth: '1996-07-19T00:00:00.000Z', emergencyContact: '+91 46789 01235' },
-  { id: '10', firstName: 'Ananya', lastName: 'Bose', email: 'ananya@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-04-10T00:00:00.000Z', isActive: true, phone: '+91 37890 12345', height: 161, weight: 55, bloodGroup: 'A+', gender: 'FEMALE', dateOfBirth: '1999-04-03T00:00:00.000Z', emergencyContact: '+91 37890 12346' },
-  { id: '11', firstName: 'Karan', lastName: 'Malhotra', email: 'karan@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-12-15T00:00:00.000Z', isActive: false, phone: '+91 28901 23456', height: 180, weight: 85, bloodGroup: 'B+', gender: 'MALE', dateOfBirth: '1988-10-10T00:00:00.000Z', emergencyContact: '+91 28901 23457' },
-  { id: '12', firstName: 'Divya', lastName: 'Nambiar', email: 'divya@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-05-20T00:00:00.000Z', isActive: true, phone: '+91 19012 34567', height: 157, weight: 53, bloodGroup: 'AB-', gender: 'FEMALE', dateOfBirth: '2001-01-28T00:00:00.000Z', emergencyContact: '+91 19012 34568' },
-  { id: '13', firstName: 'Suresh', lastName: 'Pillai', email: 'suresh@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-06-01T00:00:00.000Z', isActive: true, phone: '+91 09123 45678', height: 168, weight: 72, bloodGroup: 'O+', gender: 'MALE', dateOfBirth: '1991-06-15T00:00:00.000Z', emergencyContact: '+91 09123 45679' },
-  { id: '14', firstName: 'Pooja', lastName: 'Saxena', email: 'pooja@gmail.com', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-06-15T00:00:00.000Z', isActive: true, phone: '+91 98712 34560', height: 165, weight: 61, bloodGroup: 'A-', gender: 'FEMALE', dateOfBirth: '1994-09-09T00:00:00.000Z', emergencyContact: '+91 98712 34561' },
+  { id: '3',  firstName: 'Casey',   lastName: '', email: 'casey@getfit.app',   role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-08-01T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0001', height: 178, weight: 85, bloodGroup: 'A+',  gender: 'MALE',   dateOfBirth: '1995-03-22T00:00:00.000Z', emergencyContact: '+1 555 100 0002' },
+  { id: '4',  firstName: 'Morgan',  lastName: '', email: 'morgan@getfit.app',  role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-09-10T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0003', height: 165, weight: 62, bloodGroup: 'A-',  gender: 'FEMALE', dateOfBirth: '1998-11-14T00:00:00.000Z', emergencyContact: '+1 555 100 0004' },
+  { id: '5',  firstName: 'Riley',   lastName: '', email: 'riley@getfit.app',   role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-07-22T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0005', height: 183, weight: 88, bloodGroup: 'B-',  gender: 'MALE',   dateOfBirth: '1990-05-30T00:00:00.000Z', emergencyContact: '+1 555 100 0006' },
+  { id: '6',  firstName: 'Taylor',  lastName: '', email: 'taylor@getfit.app',  role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-01-05T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0007', height: 163, weight: 60, bloodGroup: 'O-',  gender: 'FEMALE', dateOfBirth: '1997-02-18T00:00:00.000Z', emergencyContact: '+1 555 100 0008' },
+  { id: '7',  firstName: 'Quinn',   lastName: '', email: 'quinn@getfit.app',   role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-02-14T00:00:00.000Z', isActive: false, phone: '+1 555 100 0009', height: 170, weight: 72, bloodGroup: 'AB+', gender: 'MALE',   dateOfBirth: '1993-08-08T00:00:00.000Z', emergencyContact: '+1 555 100 0010' },
+  { id: '8',  firstName: 'Drew',    lastName: '', email: 'drew@getfit.app',    role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-11-30T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0011', height: 168, weight: 66, bloodGroup: 'B+',  gender: 'FEMALE', dateOfBirth: '2000-12-25T00:00:00.000Z', emergencyContact: '+1 555 100 0012' },
+  { id: '9',  firstName: 'Blake',   lastName: '', email: 'blake@getfit.app',   role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-03-01T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0013', height: 176, weight: 75, bloodGroup: 'O+',  gender: 'MALE',   dateOfBirth: '1996-07-19T00:00:00.000Z', emergencyContact: '+1 555 100 0014' },
+  { id: '10', firstName: 'Avery',   lastName: '', email: 'avery@getfit.app',   role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-04-10T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0015', height: 161, weight: 58, bloodGroup: 'A+',  gender: 'FEMALE', dateOfBirth: '1999-04-03T00:00:00.000Z', emergencyContact: '+1 555 100 0016' },
+  { id: '11', firstName: 'Charlie', lastName: '', email: 'charlie@getfit.app', role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2023-12-15T00:00:00.000Z', isActive: false, phone: '+1 555 100 0017', height: 180, weight: 82, bloodGroup: 'B+',  gender: 'MALE',   dateOfBirth: '1988-10-10T00:00:00.000Z', emergencyContact: '+1 555 100 0018' },
+  { id: '12', firstName: 'Finley',  lastName: '', email: 'finley@getfit.app',  role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-05-20T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0019', height: 157, weight: 54, bloodGroup: 'AB-', gender: 'FEMALE', dateOfBirth: '2001-01-28T00:00:00.000Z', emergencyContact: '+1 555 100 0020' },
+  { id: '13', firstName: 'Harper',  lastName: '', email: 'harper@getfit.app',  role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-06-01T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0021', height: 168, weight: 70, bloodGroup: 'O+',  gender: 'MALE',   dateOfBirth: '1991-06-15T00:00:00.000Z', emergencyContact: '+1 555 100 0022' },
+  { id: '14', firstName: 'Reese',   lastName: '', email: 'reese@getfit.app',   role: 'MEMBER', orgId: 'org1', branchId: 'branch1', joinedAt: '2024-06-15T00:00:00.000Z', isActive: true,  phone: '+1 555 100 0023', height: 165, weight: 61, bloodGroup: 'A-',  gender: 'FEMALE', dateOfBirth: '1994-09-09T00:00:00.000Z', emergencyContact: '+1 555 100 0024' },
 ] as unknown as User[];
 
 // ─── Attendance ───────────────────────────────────────────────────────────────
 
-export const MOCK_ATTENDANCE_TODAY: AttendanceLog[] = Array.from({ length: 8 }, (_, i) => ({
-  id: `att-today-${i + 1}`,
-  memberId: MOCK_MEMBERS[i].id,
-  member: MOCK_MEMBERS[i] as User,
-  type: i % 5 === 4 ? ('CHECK_OUT' as const) : ('CHECK_IN' as const),
-  timestamp: format(new Date().setHours(6 + i, 10 + (i * 7 % 50)), "yyyy-MM-dd'T'HH:mm:ss.000'Z'"),
-  method: (['QR', 'MANUAL', 'BIOMETRIC', 'QR'] as const)[i % 4],
-  branchId: 'branch1',
-}));
+export type AttendanceWithTimes = {
+  id: string;
+  memberId: string;
+  member: User;
+  type: 'CHECK_IN' | 'CHECK_OUT';
+  timestamp: string;
+  method: string;
+  branchId: string;
+  checkIn: string;
+  checkOut: string | null;
+  duration: string | null;
+};
+
+export const MOCK_ATTENDANCE_TODAY: AttendanceWithTimes[] = [
+  { id: 'att-today-1', memberId: '3',  member: MOCK_MEMBERS[0]  as User, type: 'CHECK_IN', timestamp: format(new Date().setHours(6, 42),  "yyyy-MM-dd'T'HH:mm:ss.000'Z'"), method: 'QR',        branchId: 'branch1', checkIn: '08:42 AM', checkOut: null,       duration: null },
+  { id: 'att-today-2', memberId: '4',  member: MOCK_MEMBERS[1]  as User, type: 'CHECK_IN', timestamp: format(new Date().setHours(7, 5),   "yyyy-MM-dd'T'HH:mm:ss.000'Z'"), method: 'QR',        branchId: 'branch1', checkIn: '09:05 AM', checkOut: null,       duration: null },
+  { id: 'att-today-3', memberId: '5',  member: MOCK_MEMBERS[2]  as User, type: 'CHECK_IN', timestamp: format(new Date().setHours(7, 30),  "yyyy-MM-dd'T'HH:mm:ss.000'Z'"), method: 'MANUAL',    branchId: 'branch1', checkIn: '09:30 AM', checkOut: '11:15 AM', duration: '1h 45m' },
+  { id: 'att-today-4', memberId: '6',  member: MOCK_MEMBERS[3]  as User, type: 'CHECK_IN', timestamp: format(new Date().setHours(7, 55),  "yyyy-MM-dd'T'HH:mm:ss.000'Z'"), method: 'BIOMETRIC', branchId: 'branch1', checkIn: '09:55 AM', checkOut: '11:30 AM', duration: '1h 35m' },
+  { id: 'att-today-5', memberId: '8',  member: MOCK_MEMBERS[5]  as User, type: 'CHECK_IN', timestamp: format(new Date().setHours(8, 15),  "yyyy-MM-dd'T'HH:mm:ss.000'Z'"), method: 'QR',        branchId: 'branch1', checkIn: '10:15 AM', checkOut: '12:05 PM', duration: '1h 50m' },
+  { id: 'att-today-6', memberId: '9',  member: MOCK_MEMBERS[6]  as User, type: 'CHECK_IN', timestamp: format(new Date().setHours(8, 42),  "yyyy-MM-dd'T'HH:mm:ss.000'Z'"), method: 'QR',        branchId: 'branch1', checkIn: '10:42 AM', checkOut: '01:00 PM', duration: '2h 18m' },
+  { id: 'att-today-7', memberId: '10', member: MOCK_MEMBERS[7]  as User, type: 'CHECK_IN', timestamp: format(new Date().setHours(9, 0),   "yyyy-MM-dd'T'HH:mm:ss.000'Z'"), method: 'MANUAL',    branchId: 'branch1', checkIn: '11:00 AM', checkOut: '12:30 PM', duration: '1h 30m' },
+  { id: 'att-today-8', memberId: '12', member: MOCK_MEMBERS[9]  as User, type: 'CHECK_IN', timestamp: format(new Date().setHours(9, 30),  "yyyy-MM-dd'T'HH:mm:ss.000'Z'"), method: 'BIOMETRIC', branchId: 'branch1', checkIn: '11:30 AM', checkOut: '01:15 PM', duration: '1h 45m' },
+];
 
 export const MOCK_ATTENDANCE_HISTORY: AttendanceLog[] = Array.from({ length: 30 }, (_, day) => {
   const date = subDays(new Date(), day);
@@ -116,7 +130,7 @@ export const MOCK_ATTENDANCE_HISTORY: AttendanceLog[] = Array.from({ length: 30 
     method: 'QR' as const,
     branchId: 'branch1',
   }));
-}).flat();
+}).flat() as unknown as AttendanceLog[];
 
 export const MOCK_ATTENDANCE_STATS = {
   today: 23,
@@ -159,18 +173,18 @@ export const MOCK_PLANS: SubscriptionPlan[] = [
 // ─── Subscriptions ────────────────────────────────────────────────────────────
 
 export const MOCK_SUBSCRIPTIONS: (MemberSubscription & { member: User })[] = [
-  { id: 'sub1', memberId: '3', planId: 'plan3', startDate: '2024-01-01T00:00:00.000Z', endDate: addDays(new Date(), 180).toISOString(), status: 'ACTIVE', autoRenew: true, plan: MOCK_PLANS[2], member: MOCK_MEMBERS[0] },
-  { id: 'sub2', memberId: '4', planId: 'plan1', startDate: '2024-06-01T00:00:00.000Z', endDate: addDays(new Date(), 5).toISOString(), status: 'ACTIVE', autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[1] },
-  { id: 'sub3', memberId: '5', planId: 'plan2', startDate: '2024-04-15T00:00:00.000Z', endDate: addDays(new Date(), 45).toISOString(), status: 'ACTIVE', autoRenew: true, plan: MOCK_PLANS[1], member: MOCK_MEMBERS[2] },
-  { id: 'sub4', memberId: '6', planId: 'plan1', startDate: '2024-06-15T00:00:00.000Z', endDate: addDays(new Date(), 3).toISOString(), status: 'ACTIVE', autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[3] },
-  { id: 'sub5', memberId: '7', planId: 'plan2', startDate: '2024-02-14T00:00:00.000Z', endDate: subDays(new Date(), 10).toISOString(), status: 'EXPIRED', autoRenew: false, plan: MOCK_PLANS[1], member: MOCK_MEMBERS[4] },
-  { id: 'sub6', memberId: '8', planId: 'plan3', startDate: '2023-12-01T00:00:00.000Z', endDate: addDays(new Date(), 150).toISOString(), status: 'ACTIVE', autoRenew: true, plan: MOCK_PLANS[2], member: MOCK_MEMBERS[5] },
-  { id: 'sub7', memberId: '9', planId: 'plan1', startDate: '2024-05-01T00:00:00.000Z', endDate: addDays(new Date(), 6).toISOString(), status: 'ACTIVE', autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[6] },
-  { id: 'sub8', memberId: '10', planId: 'plan2', startDate: '2024-04-10T00:00:00.000Z', endDate: addDays(new Date(), 70).toISOString(), status: 'ACTIVE', autoRenew: true, plan: MOCK_PLANS[1], member: MOCK_MEMBERS[7] },
-  { id: 'sub9', memberId: '11', planId: 'plan1', startDate: '2023-12-15T00:00:00.000Z', endDate: subDays(new Date(), 25).toISOString(), status: 'EXPIRED', autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[8] },
-  { id: 'sub10', memberId: '12', planId: 'plan3', startDate: '2024-05-20T00:00:00.000Z', endDate: addDays(new Date(), 320).toISOString(), status: 'ACTIVE', autoRenew: true, plan: MOCK_PLANS[2], member: MOCK_MEMBERS[9] },
-  { id: 'sub11', memberId: '13', planId: 'plan2', startDate: '2024-06-01T00:00:00.000Z', endDate: addDays(new Date(), 60).toISOString(), status: 'ACTIVE', autoRenew: false, plan: MOCK_PLANS[1], member: MOCK_MEMBERS[10] },
-  { id: 'sub12', memberId: '14', planId: 'plan1', startDate: '2024-06-15T00:00:00.000Z', endDate: addDays(new Date(), 4).toISOString(), status: 'ACTIVE', autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[11] },
+  { id: 'sub1',  memberId: '3',  planId: 'plan3', startDate: '2024-01-01T00:00:00.000Z', endDate: addDays(new Date(), 180).toISOString(), status: 'ACTIVE',  autoRenew: true,  plan: MOCK_PLANS[2], member: MOCK_MEMBERS[0] },
+  { id: 'sub2',  memberId: '4',  planId: 'plan1', startDate: '2024-06-01T00:00:00.000Z', endDate: addDays(new Date(), 5).toISOString(),   status: 'ACTIVE',  autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[1] },
+  { id: 'sub3',  memberId: '5',  planId: 'plan2', startDate: '2024-04-15T00:00:00.000Z', endDate: addDays(new Date(), 45).toISOString(),  status: 'ACTIVE',  autoRenew: true,  plan: MOCK_PLANS[1], member: MOCK_MEMBERS[2] },
+  { id: 'sub4',  memberId: '6',  planId: 'plan1', startDate: '2024-06-15T00:00:00.000Z', endDate: addDays(new Date(), 3).toISOString(),   status: 'ACTIVE',  autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[3] },
+  { id: 'sub5',  memberId: '7',  planId: 'plan2', startDate: '2024-02-14T00:00:00.000Z', endDate: subDays(new Date(), 10).toISOString(),  status: 'EXPIRED', autoRenew: false, plan: MOCK_PLANS[1], member: MOCK_MEMBERS[4] },
+  { id: 'sub6',  memberId: '8',  planId: 'plan3', startDate: '2023-12-01T00:00:00.000Z', endDate: addDays(new Date(), 150).toISOString(), status: 'ACTIVE',  autoRenew: true,  plan: MOCK_PLANS[2], member: MOCK_MEMBERS[5] },
+  { id: 'sub7',  memberId: '9',  planId: 'plan1', startDate: '2024-05-01T00:00:00.000Z', endDate: addDays(new Date(), 6).toISOString(),   status: 'ACTIVE',  autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[6] },
+  { id: 'sub8',  memberId: '10', planId: 'plan2', startDate: '2024-04-10T00:00:00.000Z', endDate: addDays(new Date(), 70).toISOString(),  status: 'ACTIVE',  autoRenew: true,  plan: MOCK_PLANS[1], member: MOCK_MEMBERS[7] },
+  { id: 'sub9',  memberId: '11', planId: 'plan1', startDate: '2023-12-15T00:00:00.000Z', endDate: subDays(new Date(), 25).toISOString(),  status: 'EXPIRED', autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[8] },
+  { id: 'sub10', memberId: '12', planId: 'plan3', startDate: '2024-05-20T00:00:00.000Z', endDate: addDays(new Date(), 320).toISOString(), status: 'ACTIVE',  autoRenew: true,  plan: MOCK_PLANS[2], member: MOCK_MEMBERS[9] },
+  { id: 'sub11', memberId: '13', planId: 'plan2', startDate: '2024-06-01T00:00:00.000Z', endDate: addDays(new Date(), 60).toISOString(),  status: 'ACTIVE',  autoRenew: false, plan: MOCK_PLANS[1], member: MOCK_MEMBERS[10] },
+  { id: 'sub12', memberId: '14', planId: 'plan1', startDate: '2024-06-15T00:00:00.000Z', endDate: addDays(new Date(), 4).toISOString(),   status: 'ACTIVE',  autoRenew: false, plan: MOCK_PLANS[0], member: MOCK_MEMBERS[11] },
 ] as unknown as (MemberSubscription & { member: User })[];
 
 // ─── Payments ─────────────────────────────────────────────────────────────────
@@ -210,21 +224,21 @@ export const MOCK_PAYMENT_STATS = {
 // ─── Exercises ────────────────────────────────────────────────────────────────
 
 export const MOCK_EXERCISES: Exercise[] = [
-  { id: 'ex1', name: 'Bench Press', muscleGroup: 'CHEST', orgId: 'org1', description: 'Barbell bench press', isCustom: false },
-  { id: 'ex2', name: 'Incline Dumbbell Press', muscleGroup: 'CHEST', orgId: 'org1', description: 'Incline bench with dumbbells', isCustom: false },
-  { id: 'ex3', name: 'Pull-ups', muscleGroup: 'BACK', orgId: 'org1', description: 'Bodyweight pull-ups', isCustom: false },
-  { id: 'ex4', name: 'Deadlift', muscleGroup: 'BACK', orgId: 'org1', description: 'Conventional deadlift', isCustom: false },
-  { id: 'ex5', name: 'Shoulder Press', muscleGroup: 'SHOULDERS', orgId: 'org1', description: 'Overhead barbell press', isCustom: false },
-  { id: 'ex6', name: 'Lateral Raises', muscleGroup: 'SHOULDERS', orgId: 'org1', description: 'Dumbbell lateral raises', isCustom: false },
-  { id: 'ex7', name: 'Bicep Curls', muscleGroup: 'ARMS', orgId: 'org1', description: 'Dumbbell bicep curls', isCustom: false },
-  { id: 'ex8', name: 'Tricep Dips', muscleGroup: 'ARMS', orgId: 'org1', description: 'Bodyweight tricep dips', isCustom: false },
-  { id: 'ex9', name: 'Plank', muscleGroup: 'CORE', orgId: 'org1', description: 'Core stability exercise', isCustom: false },
-  { id: 'ex10', name: 'Crunches', muscleGroup: 'CORE', orgId: 'org1', description: 'Abdominal crunches', isCustom: false },
-  { id: 'ex11', name: 'Squats', muscleGroup: 'LEGS', orgId: 'org1', description: 'Barbell back squats', isCustom: false },
-  { id: 'ex12', name: 'Leg Press', muscleGroup: 'LEGS', orgId: 'org1', description: 'Machine leg press', isCustom: false },
-  { id: 'ex13', name: 'Hip Thrusts', muscleGroup: 'GLUTES', orgId: 'org1', description: 'Barbell hip thrusts', isCustom: false },
-  { id: 'ex14', name: 'Burpees', muscleGroup: 'FULL_BODY', orgId: 'org1', description: 'Full body conditioning', isCustom: false },
-  { id: 'ex15', name: 'Treadmill Run', muscleGroup: 'CARDIO', orgId: 'org1', description: '5km treadmill run', isCustom: false },
+  { id: 'ex1',  name: 'Bench Press',            muscleGroup: 'CHEST',     orgId: 'org1', description: 'Barbell bench press',       isCustom: false },
+  { id: 'ex2',  name: 'Incline Dumbbell Press', muscleGroup: 'CHEST',     orgId: 'org1', description: 'Incline bench with dumbbells', isCustom: false },
+  { id: 'ex3',  name: 'Pull-ups',               muscleGroup: 'BACK',      orgId: 'org1', description: 'Bodyweight pull-ups',        isCustom: false },
+  { id: 'ex4',  name: 'Deadlift',               muscleGroup: 'BACK',      orgId: 'org1', description: 'Conventional deadlift',      isCustom: false },
+  { id: 'ex5',  name: 'Shoulder Press',         muscleGroup: 'SHOULDERS', orgId: 'org1', description: 'Overhead barbell press',     isCustom: false },
+  { id: 'ex6',  name: 'Lateral Raises',         muscleGroup: 'SHOULDERS', orgId: 'org1', description: 'Dumbbell lateral raises',    isCustom: false },
+  { id: 'ex7',  name: 'Bicep Curls',            muscleGroup: 'ARMS',      orgId: 'org1', description: 'Dumbbell bicep curls',       isCustom: false },
+  { id: 'ex8',  name: 'Tricep Dips',            muscleGroup: 'ARMS',      orgId: 'org1', description: 'Bodyweight tricep dips',     isCustom: false },
+  { id: 'ex9',  name: 'Plank',                  muscleGroup: 'CORE',      orgId: 'org1', description: 'Core stability exercise',    isCustom: false },
+  { id: 'ex10', name: 'Crunches',               muscleGroup: 'CORE',      orgId: 'org1', description: 'Abdominal crunches',         isCustom: false },
+  { id: 'ex11', name: 'Squats',                 muscleGroup: 'LEGS',      orgId: 'org1', description: 'Barbell back squats',        isCustom: false },
+  { id: 'ex12', name: 'Leg Press',              muscleGroup: 'LEGS',      orgId: 'org1', description: 'Machine leg press',          isCustom: false },
+  { id: 'ex13', name: 'Hip Thrusts',            muscleGroup: 'GLUTES',    orgId: 'org1', description: 'Barbell hip thrusts',        isCustom: false },
+  { id: 'ex14', name: 'Burpees',                muscleGroup: 'FULL_BODY', orgId: 'org1', description: 'Full body conditioning',     isCustom: false },
+  { id: 'ex15', name: 'Treadmill Run',           muscleGroup: 'CARDIO',    orgId: 'org1', description: '5km treadmill run',         isCustom: false },
 ];
 
 // ─── Workout Templates ────────────────────────────────────────────────────────
@@ -271,7 +285,7 @@ export const MOCK_TEMPLATES: WorkoutTemplate[] = [
       { exerciseId: 'ex11', exercise: MOCK_EXERCISES[10], sets: [{ reps: 8, weight: 100, restSeconds: 120 }, { reps: 6, weight: 110, restSeconds: 120 }, { reps: 5, weight: 120, restSeconds: 150 }], order: 0 },
       { exerciseId: 'ex12', exercise: MOCK_EXERCISES[11], sets: [{ reps: 12, weight: 120, restSeconds: 90 }, { reps: 10, weight: 130, restSeconds: 90 }, { reps: 10, weight: 130, restSeconds: 90 }], order: 1 },
       { exerciseId: 'ex13', exercise: MOCK_EXERCISES[12], sets: [{ reps: 15, weight: 70, restSeconds: 60 }, { reps: 12, weight: 80, restSeconds: 60 }, { reps: 12, weight: 80, restSeconds: 60 }], order: 2 },
-      { exerciseId: 'ex9', exercise: MOCK_EXERCISES[8], sets: [{ reps: 60, weight: 0, restSeconds: 60 }], order: 3 },
+      { exerciseId: 'ex9',  exercise: MOCK_EXERCISES[8],  sets: [{ reps: 60, weight: 0, restSeconds: 60 }], order: 3 },
     ],
   },
 ];
@@ -295,7 +309,7 @@ export const MOCK_WORKOUT_SESSIONS: WorkoutSession[] = Array.from({ length: 10 }
 // ─── Progress Logs ────────────────────────────────────────────────────────────
 
 export const MOCK_PROGRESS_LOGS: ProgressLog[] = Array.from({ length: 8 }, (_, i) => {
-  const baseWeight = 82;
+  const baseWeight = 85;
   const weightChange = -(i * 0.4);
   const weight = baseWeight + weightChange;
   return {
@@ -307,11 +321,11 @@ export const MOCK_PROGRESS_LOGS: ProgressLog[] = Array.from({ length: 8 }, (_, i
     bmi: parseFloat((weight / (1.78 * 1.78)).toFixed(1)),
     bodyFatPercent: parseFloat((20 - i * 0.3).toFixed(1)),
     muscleMassKg: parseFloat((62 + i * 0.5).toFixed(1)),
-    chest: 98 - i * 0.3,
-    waist: 86 - i * 0.6,
+    chest: 108 - i * 0.9,
+    waist: 90 - i * 0.7,
     hips: 95 - i * 0.2,
-    arms: 35 + i * 0.2,
-    thighs: 55 - i * 0.1,
+    arms: 32 + i * 0.3,
+    thighs: 58 - i * 0.4,
     calves: 38,
     shoulders: 115 + i * 0.1,
     notes: i === 0 ? 'Starting measurements' : i === 7 ? 'Feeling great, visible progress!' : undefined,
@@ -327,12 +341,12 @@ const photoColors = {
 };
 
 export const MOCK_TRANSFORMATION_PHOTOS: TransformationPhoto[] = [
-  { id: 'photo1', memberId: '3', type: 'FRONT', photoUrl: '', takenAt: subMonths(new Date(), 2).toISOString(), weightAtTime: 82 },
-  { id: 'photo2', memberId: '3', type: 'SIDE', photoUrl: '', takenAt: subMonths(new Date(), 2).toISOString(), weightAtTime: 82 },
-  { id: 'photo3', memberId: '3', type: 'BACK', photoUrl: '', takenAt: subMonths(new Date(), 2).toISOString(), weightAtTime: 82 },
-  { id: 'photo4', memberId: '3', type: 'FRONT', photoUrl: '', takenAt: subMonths(new Date(), 1).toISOString(), weightAtTime: 80.1 },
-  { id: 'photo5', memberId: '3', type: 'SIDE', photoUrl: '', takenAt: subMonths(new Date(), 1).toISOString(), weightAtTime: 80.1 },
-  { id: 'photo6', memberId: '3', type: 'BACK', photoUrl: '', takenAt: subMonths(new Date(), 1).toISOString(), weightAtTime: 80.1 },
+  { id: 'photo1', memberId: '3', type: 'FRONT', photoUrl: '', takenAt: subMonths(new Date(), 6).toISOString(), weightAtTime: 85 },
+  { id: 'photo2', memberId: '3', type: 'SIDE',  photoUrl: '', takenAt: subMonths(new Date(), 6).toISOString(), weightAtTime: 85 },
+  { id: 'photo3', memberId: '3', type: 'BACK',  photoUrl: '', takenAt: subMonths(new Date(), 6).toISOString(), weightAtTime: 85 },
+  { id: 'photo4', memberId: '3', type: 'FRONT', photoUrl: '', takenAt: subMonths(new Date(), 3).toISOString(), weightAtTime: 82.5 },
+  { id: 'photo5', memberId: '3', type: 'SIDE',  photoUrl: '', takenAt: subMonths(new Date(), 3).toISOString(), weightAtTime: 82.5 },
+  { id: 'photo6', memberId: '3', type: 'BACK',  photoUrl: '', takenAt: subMonths(new Date(), 3).toISOString(), weightAtTime: 82.5 },
 ];
 
 export const MOCK_PHOTO_COLORS = photoColors;
@@ -344,53 +358,53 @@ export const MOCK_COMMUNITY_POSTS: (CommunityPost & { isLiked: boolean; isPinned
     id: 'post1',
     orgId: 'org1',
     authorId: '2',
-    content: 'Big shoutout to all our morning warriors who showed up at 6am today despite the rain! Your dedication is truly inspiring. Keep pushing, the results will come!',
+    content: 'Big shoutout to all our morning warriors who showed up at 6am today! Your dedication is truly inspiring. Keep pushing, the results will come!',
     mediaUrls: [],
     likesCount: 24,
     commentsCount: 5,
     isLiked: false,
     isPinned: true,
     createdAt: subDays(new Date(), 1).toISOString(),
-    author: { id: '2', firstName: 'Priya', lastName: 'Nair', role: 'TRAINER' },
+    author: { id: '2', firstName: 'Sam', lastName: '', role: 'TRAINER' },
   },
   {
     id: 'post2',
     orgId: 'org1',
     authorId: '3',
-    content: 'Just hit a new personal record on deadlifts — 140kg! Three months ago I could barely do 80kg. The structured training plan from Priya really works. Thank you FitZone!',
+    content: 'Just hit a new personal record on deadlifts — 140kg! Three months ago I could barely do 80kg. The structured training plan really works. Thank you GetFit!',
     mediaUrls: [],
     likesCount: 41,
     commentsCount: 8,
     isLiked: true,
     isPinned: false,
     createdAt: subDays(new Date(), 2).toISOString(),
-    author: { id: '3', firstName: 'Rahul', lastName: 'Verma', role: 'MEMBER' },
+    author: { id: '3', firstName: 'Jordan', lastName: '', role: 'MEMBER' },
   },
   {
     id: 'post3',
     orgId: 'org1',
     authorId: '1',
-    content: "ANNOUNCEMENT: New equipment arrives next Monday! We're adding 4 new cable machines, a dedicated stretching zone, and upgrading the cardio section. Exciting times ahead for FitZone!",
+    content: "ANNOUNCEMENT: New equipment arrives next Monday! We're adding 4 new cable machines, a dedicated stretching zone, and upgrading the cardio section. Exciting times ahead!",
     mediaUrls: [],
     likesCount: 67,
     commentsCount: 12,
     isLiked: false,
     isPinned: true,
     createdAt: subDays(new Date(), 3).toISOString(),
-    author: { id: '1', firstName: 'Arjun', lastName: 'Sharma', role: 'ORG_ADMIN' },
+    author: { id: '1', firstName: 'Alex', lastName: '', role: 'ORG_ADMIN' },
   },
   {
     id: 'post4',
     orgId: 'org1',
     authorId: '4',
-    content: 'Lost 5kg in my first month here! The community support and trainer guidance has been incredible. Sneha from the reception team is always so welcoming. Highly recommend FitZone to everyone!',
+    content: 'Lost 5kg in my first month here! The community support and trainer guidance has been incredible. Highly recommend GetFit to everyone!',
     mediaUrls: [],
     likesCount: 33,
     commentsCount: 7,
     isLiked: false,
     isPinned: false,
     createdAt: subDays(new Date(), 5).toISOString(),
-    author: { id: '4', firstName: 'Sneha', lastName: 'Patel', role: 'MEMBER' },
+    author: { id: '4', firstName: 'Casey', lastName: '', role: 'MEMBER' },
   },
   {
     id: 'post5',
@@ -403,61 +417,61 @@ export const MOCK_COMMUNITY_POSTS: (CommunityPost & { isLiked: boolean; isPinned
     isLiked: true,
     isPinned: false,
     createdAt: subDays(new Date(), 7).toISOString(),
-    author: { id: '2', firstName: 'Priya', lastName: 'Nair', role: 'TRAINER' },
+    author: { id: '2', firstName: 'Sam', lastName: '', role: 'TRAINER' },
   },
   {
     id: 'post6',
     orgId: 'org1',
     authorId: '5',
-    content: "Who else is doing the Diwali fitness challenge? Already on day 10 of no sugar! The accountability group on WhatsApp is keeping me going. Let's finish strong!",
+    content: "Who else is doing the monthly fitness challenge? Already on day 10 of no sugar! The accountability group is keeping me going. Let's finish strong!",
     mediaUrls: [],
     likesCount: 19,
     commentsCount: 6,
     isLiked: false,
     isPinned: false,
     createdAt: subDays(new Date(), 10).toISOString(),
-    author: { id: '5', firstName: 'Vikram', lastName: 'Singh', role: 'MEMBER' },
+    author: { id: '5', firstName: 'Riley', lastName: '', role: 'MEMBER' },
   },
 ];
 
 export const MOCK_POST_COMMENTS: Record<string, { id: string; content: string; author: { firstName: string; lastName: string } }[]> = {
   post1: [
-    { id: 'c1', content: "We're here rain or shine!", author: { firstName: 'Rahul', lastName: 'Verma' } },
-    { id: 'c2', content: 'Best gym community ever!', author: { firstName: 'Sneha', lastName: 'Patel' } },
+    { id: 'c1', content: "We're here rain or shine!", author: { firstName: 'Jordan', lastName: '' } },
+    { id: 'c2', content: 'Best gym community ever!',  author: { firstName: 'Morgan', lastName: '' } },
   ],
   post2: [
-    { id: 'c3', content: "That's amazing progress! Inspired!", author: { firstName: 'Priya', lastName: 'Nair' } },
-    { id: 'c4', content: 'Beast mode activated!', author: { firstName: 'Vikram', lastName: 'Singh' } },
+    { id: 'c3', content: "That's amazing progress! Inspired!", author: { firstName: 'Sam',   lastName: '' } },
+    { id: 'c4', content: 'Beast mode activated!',               author: { firstName: 'Riley', lastName: '' } },
   ],
   post3: [
-    { id: 'c5', content: "Can't wait for the new equipment!", author: { firstName: 'Rahul', lastName: 'Verma' } },
-    { id: 'c6', content: 'Finally! The cable section needed an upgrade.', author: { firstName: 'Kavya', lastName: 'Reddy' } },
+    { id: 'c5', content: "Can't wait for the new equipment!", author: { firstName: 'Jordan', lastName: '' } },
+    { id: 'c6', content: 'Finally! The cable section needed an upgrade.', author: { firstName: 'Taylor', lastName: '' } },
   ],
   post4: [
-    { id: 'c7', content: 'You look amazing! Keep it up!', author: { firstName: 'Meera', lastName: 'Iyer' } },
-    { id: 'c8', content: 'Inspiring transformation!', author: { firstName: 'Priya', lastName: 'Nair' } },
+    { id: 'c7', content: 'You look amazing! Keep it up!', author: { firstName: 'Drew',  lastName: '' } },
+    { id: 'c8', content: 'Inspiring transformation!',     author: { firstName: 'Sam',   lastName: '' } },
   ],
   post5: [
-    { id: 'c9', content: 'Thanks for the tip! Started using whey right after gym.', author: { firstName: 'Rahul', lastName: 'Verma' } },
-    { id: 'c10', content: 'Chicken rice works too!', author: { firstName: 'Vikram', lastName: 'Singh' } },
+    { id: 'c9',  content: 'Thanks for the tip! Started using whey right after gym.', author: { firstName: 'Jordan', lastName: '' } },
+    { id: 'c10', content: 'Chicken and rice works too!',                              author: { firstName: 'Riley',  lastName: '' } },
   ],
   post6: [
-    { id: 'c11', content: 'Day 10 here too! The group is on fire!', author: { firstName: 'Sneha', lastName: 'Patel' } },
-    { id: 'c12', content: 'Great challenge idea! Love it.', author: { firstName: 'Ananya', lastName: 'Bose' } },
+    { id: 'c11', content: 'Day 10 here too! The group is on fire!', author: { firstName: 'Morgan', lastName: '' } },
+    { id: 'c12', content: 'Great challenge idea! Love it.',          author: { firstName: 'Avery',  lastName: '' } },
   ],
 };
 
 // ─── Notifications ────────────────────────────────────────────────────────────
 
 export const MOCK_NOTIFICATIONS = [
-  { id: 'n1', type: 'EXPIRY', title: 'Subscription expiring soon', message: "Sneha Patel's monthly plan expires in 5 days", read: false, createdAt: subDays(new Date(), 0).toISOString() },
-  { id: 'n2', type: 'PAYMENT', title: 'Payment received', message: 'Rahul Verma paid ₹7,999 for annual plan', read: false, createdAt: subDays(new Date(), 1).toISOString() },
-  { id: 'n3', type: 'CHECKIN', title: 'High attendance today', message: '47 members checked in — record for a Tuesday!', read: true, createdAt: subDays(new Date(), 1).toISOString() },
-  { id: 'n4', type: 'EXPIRY', title: 'Subscription expiring soon', message: "Kavya Reddy's plan expires in 3 days", read: false, createdAt: subDays(new Date(), 2).toISOString() },
-  { id: 'n5', type: 'MEMBER', title: 'New member joined', message: 'Divya Nambiar signed up for the annual plan', read: true, createdAt: subDays(new Date(), 3).toISOString() },
-  { id: 'n6', type: 'PAYMENT', title: 'Payment failed', message: "Karan Malhotra's auto-renewal failed", read: false, createdAt: subDays(new Date(), 4).toISOString() },
-  { id: 'n7', type: 'MEMBER', title: 'New member joined', message: 'Pooja Saxena signed up for the monthly plan', read: true, createdAt: subDays(new Date(), 5).toISOString() },
-  { id: 'n8', type: 'REPORT', title: 'Weekly report ready', message: "This week's performance report is available", read: true, createdAt: subDays(new Date(), 7).toISOString() },
+  { id: 'n1', type: 'EXPIRY',  title: 'Subscription expiring soon', message: "Morgan's monthly plan expires in 5 days",  read: false, createdAt: subDays(new Date(), 0).toISOString() },
+  { id: 'n2', type: 'PAYMENT', title: 'Payment received',           message: 'Casey paid for annual plan renewal',       read: false, createdAt: subDays(new Date(), 1).toISOString() },
+  { id: 'n3', type: 'CHECKIN', title: 'High attendance today',      message: '47 members checked in — record for a Tuesday!', read: true, createdAt: subDays(new Date(), 1).toISOString() },
+  { id: 'n4', type: 'EXPIRY',  title: 'Subscription expiring soon', message: "Taylor's plan expires in 3 days",          read: false, createdAt: subDays(new Date(), 2).toISOString() },
+  { id: 'n5', type: 'MEMBER',  title: 'New member joined',          message: 'Finley signed up for the annual plan',     read: true,  createdAt: subDays(new Date(), 3).toISOString() },
+  { id: 'n6', type: 'PAYMENT', title: 'Payment failed',             message: "Charlie's auto-renewal failed",            read: false, createdAt: subDays(new Date(), 4).toISOString() },
+  { id: 'n7', type: 'MEMBER',  title: 'New member joined',          message: 'Reese signed up for the monthly plan',     read: true,  createdAt: subDays(new Date(), 5).toISOString() },
+  { id: 'n8', type: 'REPORT',  title: 'Weekly report ready',        message: "This week's performance report is available", read: true, createdAt: subDays(new Date(), 7).toISOString() },
 ];
 
 // ─── Dashboard Stats ──────────────────────────────────────────────────────────
@@ -497,42 +511,42 @@ export const MOCK_MEMBER_GROWTH = Array.from({ length: 12 }, (_, i) => ({
 // ─── Streaks ──────────────────────────────────────────────────────────────────
 
 export const MOCK_STREAKS = [
-  { memberId: '3', currentStreak: 21, longestStreak: 35, lastWorkout: '2026-07-30', weeklyGoal: 5, weekCompleted: 4 },
-  { memberId: '4', currentStreak: 14, longestStreak: 22, lastWorkout: '2026-07-30', weeklyGoal: 4, weekCompleted: 3 },
-  { memberId: '5', currentStreak: 30, longestStreak: 45, lastWorkout: '2026-07-30', weeklyGoal: 5, weekCompleted: 5 },
-  { memberId: '6', currentStreak: 7, longestStreak: 14, lastWorkout: '2026-07-29', weeklyGoal: 3, weekCompleted: 3 },
-  { memberId: '7', currentStreak: 0, longestStreak: 8, lastWorkout: '2026-07-20', weeklyGoal: 4, weekCompleted: 0 },
-  { memberId: '8', currentStreak: 45, longestStreak: 60, lastWorkout: '2026-07-30', weeklyGoal: 6, weekCompleted: 6 },
-  { memberId: '9', currentStreak: 3, longestStreak: 10, lastWorkout: '2026-07-29', weeklyGoal: 3, weekCompleted: 2 },
-  { memberId: '10', currentStreak: 18, longestStreak: 25, lastWorkout: '2026-07-30', weeklyGoal: 5, weekCompleted: 4 },
-  { memberId: '11', currentStreak: 0, longestStreak: 5, lastWorkout: '2026-07-15', weeklyGoal: 2, weekCompleted: 0 },
-  { memberId: '12', currentStreak: 12, longestStreak: 20, lastWorkout: '2026-07-30', weeklyGoal: 4, weekCompleted: 3 },
-  { memberId: '13', currentStreak: 9, longestStreak: 15, lastWorkout: '2026-07-30', weeklyGoal: 3, weekCompleted: 3 },
-  { memberId: '14', currentStreak: 25, longestStreak: 28, lastWorkout: '2026-07-30', weeklyGoal: 5, weekCompleted: 5 },
+  { memberId: '3',  currentStreak: 21, longestStreak: 35, lastWorkout: '2026-07-31', weeklyGoal: 5, weekCompleted: 4 },
+  { memberId: '4',  currentStreak: 14, longestStreak: 22, lastWorkout: '2026-07-31', weeklyGoal: 4, weekCompleted: 3 },
+  { memberId: '5',  currentStreak: 30, longestStreak: 45, lastWorkout: '2026-07-31', weeklyGoal: 5, weekCompleted: 5 },
+  { memberId: '6',  currentStreak: 7,  longestStreak: 14, lastWorkout: '2026-07-30', weeklyGoal: 3, weekCompleted: 3 },
+  { memberId: '7',  currentStreak: 0,  longestStreak: 8,  lastWorkout: '2026-07-20', weeklyGoal: 4, weekCompleted: 0 },
+  { memberId: '8',  currentStreak: 45, longestStreak: 60, lastWorkout: '2026-07-31', weeklyGoal: 6, weekCompleted: 6 },
+  { memberId: '9',  currentStreak: 3,  longestStreak: 10, lastWorkout: '2026-07-30', weeklyGoal: 3, weekCompleted: 2 },
+  { memberId: '10', currentStreak: 18, longestStreak: 25, lastWorkout: '2026-07-31', weeklyGoal: 5, weekCompleted: 4 },
+  { memberId: '11', currentStreak: 0,  longestStreak: 5,  lastWorkout: '2026-07-15', weeklyGoal: 2, weekCompleted: 0 },
+  { memberId: '12', currentStreak: 12, longestStreak: 20, lastWorkout: '2026-07-31', weeklyGoal: 4, weekCompleted: 3 },
+  { memberId: '13', currentStreak: 9,  longestStreak: 15, lastWorkout: '2026-07-31', weeklyGoal: 3, weekCompleted: 3 },
+  { memberId: '14', currentStreak: 25, longestStreak: 28, lastWorkout: '2026-07-31', weeklyGoal: 5, weekCompleted: 5 },
 ];
 
 // ─── Client Arrivals ──────────────────────────────────────────────────────────
 
 export const MOCK_CLIENT_ARRIVALS = [
-  { memberId: '4', name: 'Preethi Sharma', checkInTime: '08:42 AM', streak: 14, checkedIn: true },
-  { memberId: '5', name: 'Vikram Singh', checkInTime: '09:15 AM', streak: 30, checkedIn: true },
-  { memberId: '6', name: 'Ananya Krishnan', checkInTime: '09:32 AM', streak: 7, checkedIn: true },
-  { memberId: '10', name: 'Deepa Menon', checkInTime: '10:05 AM', streak: 18, checkedIn: true },
-  { memberId: '12', name: 'Rajan Pillai', checkInTime: '10:22 AM', streak: 12, checkedIn: true },
-  { memberId: '8', name: 'Meera Iyer', checkInTime: null, streak: 45, checkedIn: false },
-  { memberId: '9', name: 'Rohan Gupta', checkInTime: null, streak: 3, checkedIn: false },
-  { memberId: '14', name: 'Pooja Saxena', checkInTime: null, streak: 25, checkedIn: false },
+  { memberId: '3',  name: 'Casey',  checkInTime: '08:42 AM', streak: 14, checkedIn: true },
+  { memberId: '5',  name: 'Morgan', checkInTime: '09:15 AM', streak: 30, checkedIn: true },
+  { memberId: '6',  name: 'Riley',  checkInTime: '09:32 AM', streak: 7,  checkedIn: true },
+  { memberId: '10', name: 'Taylor', checkInTime: '10:05 AM', streak: 18, checkedIn: true },
+  { memberId: '12', name: 'Quinn',  checkInTime: '10:22 AM', streak: 12, checkedIn: true },
+  { memberId: '8',  name: 'Drew',   checkInTime: null,       streak: 45, checkedIn: false },
+  { memberId: '9',  name: 'Blake',  checkInTime: null,       streak: 3,  checkedIn: false },
+  { memberId: '14', name: 'Avery',  checkInTime: null,       streak: 25, checkedIn: false },
 ];
 
 // ─── Achievements ─────────────────────────────────────────────────────────────
 
 export const MOCK_ACHIEVEMENTS = [
-  { id: 'ach1', title: 'First Workout', description: 'Completed your very first session', icon: '🏋️', unlockedAt: '2023-08-02', memberId: '3', tier: 'bronze' as const },
-  { id: 'ach2', title: '7-Day Streak', description: 'Worked out 7 days in a row', icon: '🔥', unlockedAt: '2023-08-09', memberId: '3', tier: 'silver' as const },
-  { id: 'ach3', title: '30-Day Streak', description: 'Maintained a 30-day workout streak', icon: '💪', unlockedAt: '2023-09-01', memberId: '3', tier: 'gold' as const },
-  { id: 'ach4', title: '50 Sessions', description: 'Completed 50 workout sessions', icon: '🏆', unlockedAt: '2024-01-15', memberId: '3', tier: 'gold' as const },
-  { id: 'ach5', title: '100kg Bench', description: 'Bench pressed 100kg', icon: '🦁', unlockedAt: null, memberId: '3', tier: 'gold' as const },
-  { id: 'ach6', title: '6-Month Member', description: 'Been a member for 6 months', icon: '⭐', unlockedAt: '2024-02-01', memberId: '3', tier: 'silver' as const },
+  { id: 'ach1', title: 'First Workout',  description: 'Completed your very first session',     icon: '🏋️', unlockedAt: '2023-08-02', memberId: '3', tier: 'bronze' as const },
+  { id: 'ach2', title: '7-Day Streak',   description: 'Worked out 7 days in a row',            icon: '🔥', unlockedAt: '2023-08-09', memberId: '3', tier: 'silver' as const },
+  { id: 'ach3', title: '30-Day Streak',  description: 'Maintained a 30-day workout streak',    icon: '💪', unlockedAt: '2023-09-01', memberId: '3', tier: 'gold'   as const },
+  { id: 'ach4', title: '50 Sessions',    description: 'Completed 50 workout sessions',         icon: '🏆', unlockedAt: '2024-01-15', memberId: '3', tier: 'gold'   as const },
+  { id: 'ach5', title: '100kg Bench',    description: 'Bench pressed 100kg',                   icon: '🦁', unlockedAt: null,         memberId: '3', tier: 'gold'   as const },
+  { id: 'ach6', title: '6-Month Member', description: 'Been a member for 6 months',            icon: '⭐', unlockedAt: '2024-02-01', memberId: '3', tier: 'silver' as const },
 ];
 
 // ─── Workout Log (in-progress) ────────────────────────────────────────────────
@@ -548,8 +562,8 @@ export const MOCK_WORKOUT_LOG = {
       muscleGroup: 'CHEST',
       sets: [
         { setNum: 1, targetReps: 10, actualReps: 10, weight: 80, completed: true },
-        { setNum: 2, targetReps: 8, actualReps: 8, weight: 85, completed: true },
-        { setNum: 3, targetReps: 6, actualReps: 0, weight: 90, completed: false },
+        { setNum: 2, targetReps: 8,  actualReps: 8,  weight: 85, completed: true },
+        { setNum: 3, targetReps: 6,  actualReps: 0,  weight: 90, completed: false },
       ],
     },
     {
@@ -558,7 +572,7 @@ export const MOCK_WORKOUT_LOG = {
       muscleGroup: 'SHOULDERS',
       sets: [
         { setNum: 1, targetReps: 10, actualReps: 0, weight: 60, completed: false },
-        { setNum: 2, targetReps: 8, actualReps: 0, weight: 65, completed: false },
+        { setNum: 2, targetReps: 8,  actualReps: 0, weight: 65, completed: false },
       ],
     },
   ],
@@ -567,12 +581,12 @@ export const MOCK_WORKOUT_LOG = {
 // ─── Trainer Clients ──────────────────────────────────────────────────────────
 
 export const MOCK_TRAINER_CLIENTS = [
-  { id: 'tc1', firstName: 'Preethi', lastName: 'Sharma', email: 'preethi@gmail.com', streak: 14, plan: 'Annual', lastSeen: '2026-07-30', checkedInToday: true },
-  { id: 'tc2', firstName: 'Vikram', lastName: 'Singh', email: 'vikram@gmail.com', streak: 30, plan: 'Quarterly', lastSeen: '2026-07-30', checkedInToday: true },
-  { id: 'tc3', firstName: 'Ananya', lastName: 'Krishnan', email: 'ananya@gmail.com', streak: 7, plan: 'Monthly', lastSeen: '2026-07-30', checkedInToday: true },
-  { id: 'tc4', firstName: 'Deepa', lastName: 'Menon', email: 'deepa@gmail.com', streak: 18, plan: 'Annual', lastSeen: '2026-07-30', checkedInToday: true },
-  { id: 'tc5', firstName: 'Rajan', lastName: 'Pillai', email: 'rajan@gmail.com', streak: 12, plan: 'Quarterly', lastSeen: '2026-07-30', checkedInToday: true },
-  { id: 'tc6', firstName: 'Meera', lastName: 'Iyer', email: 'meera@gmail.com', streak: 45, plan: 'Annual', lastSeen: '2026-07-29', checkedInToday: false },
-  { id: 'tc7', firstName: 'Rohan', lastName: 'Gupta', email: 'rohan@gmail.com', streak: 3, plan: 'Monthly', lastSeen: '2026-07-29', checkedInToday: false },
-  { id: 'tc8', firstName: 'Pooja', lastName: 'Saxena', email: 'pooja@gmail.com', streak: 25, plan: 'Quarterly', lastSeen: '2026-07-30', checkedInToday: false },
+  { id: 'tc1', firstName: 'Casey',  lastName: '', email: 'casey@getfit.app',  streak: 14, plan: 'Annual',    lastSeen: '2026-07-31', checkedInToday: true,  weeklyCompleted: 4, weeklyGoal: 5, lastCheckIn: 'Today 08:42 AM' },
+  { id: 'tc2', firstName: 'Morgan', lastName: '', email: 'morgan@getfit.app', streak: 30, plan: 'Quarterly', lastSeen: '2026-07-31', checkedInToday: true,  weeklyCompleted: 5, weeklyGoal: 5, lastCheckIn: 'Today 09:15 AM' },
+  { id: 'tc3', firstName: 'Riley',  lastName: '', email: 'riley@getfit.app',  streak: 7,  plan: 'Monthly',   lastSeen: '2026-07-31', checkedInToday: true,  weeklyCompleted: 3, weeklyGoal: 5, lastCheckIn: 'Today 09:32 AM' },
+  { id: 'tc4', firstName: 'Taylor', lastName: '', email: 'taylor@getfit.app', streak: 18, plan: 'Annual',    lastSeen: '2026-07-31', checkedInToday: true,  weeklyCompleted: 4, weeklyGoal: 5, lastCheckIn: 'Today 10:05 AM' },
+  { id: 'tc5', firstName: 'Quinn',  lastName: '', email: 'quinn@getfit.app',  streak: 12, plan: 'Quarterly', lastSeen: '2026-07-31', checkedInToday: true,  weeklyCompleted: 3, weeklyGoal: 5, lastCheckIn: 'Today 10:22 AM' },
+  { id: 'tc6', firstName: 'Drew',   lastName: '', email: 'drew@getfit.app',   streak: 45, plan: 'Annual',    lastSeen: '2026-07-30', checkedInToday: false, weeklyCompleted: 5, weeklyGoal: 5, lastCheckIn: 'Yesterday' },
+  { id: 'tc7', firstName: 'Blake',  lastName: '', email: 'blake@getfit.app',  streak: 3,  plan: 'Monthly',   lastSeen: '2026-07-30', checkedInToday: false, weeklyCompleted: 2, weeklyGoal: 5, lastCheckIn: 'Yesterday' },
+  { id: 'tc8', firstName: 'Avery',  lastName: '', email: 'avery@getfit.app',  streak: 25, plan: 'Quarterly', lastSeen: '2026-07-31', checkedInToday: false, weeklyCompleted: 4, weeklyGoal: 5, lastCheckIn: 'Today 11:30 AM' },
 ];

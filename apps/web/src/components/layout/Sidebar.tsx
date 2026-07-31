@@ -13,7 +13,6 @@ import {
   BarChart2,
   Settings,
   UserCheck,
-  Bell,
   ChevronRight,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
@@ -37,7 +36,12 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'OVERVIEW',
     items: [
       { label: 'Dashboard', to: '/dashboard', icon: <LayoutDashboard className="h-4 w-4" /> },
-      { label: 'Notifications', to: '/notifications', icon: <Bell className="h-4 w-4" /> },
+    ],
+  },
+  {
+    label: 'MY CLIENTS',
+    items: [
+      { label: 'My Clients', to: '/trainers/my-clients', icon: <Users className="h-4 w-4" />, roles: ['TRAINER'] as Role[] },
     ],
   },
   {
@@ -79,9 +83,9 @@ const NAV_GROUPS: NavGroup[] = [
 ];
 
 const ROLE_INFO: Record<string, { name: string; role: string; initials: string }> = {
-  admin: { name: 'Arjun Sharma', role: 'Org Admin', initials: 'AS' },
-  trainer: { name: 'Priya Nair', role: 'Trainer', initials: 'PN' },
-  member: { name: 'Rahul Verma', role: 'Member', initials: 'RV' },
+  admin: { name: 'Alex', role: 'Org Admin', initials: 'A' },
+  trainer: { name: 'Sam', role: 'Trainer', initials: 'S' },
+  member: { name: 'Jordan', role: 'Member', initials: 'J' },
 };
 
 interface SidebarProps {
@@ -101,8 +105,8 @@ function NavItemComp({ item, open }: { item: NavItem; open: boolean }) {
       to={item.to}
       className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
         isActive
-          ? 'bg-orange-500 text-white font-semibold'
-          : 'text-stone-400 hover:bg-stone-800 hover:text-white'
+          ? 'bg-blue-600 text-white font-semibold'
+          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
       }`}
     >
       <span className="shrink-0">{item.icon}</span>
@@ -141,14 +145,13 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
     <motion.aside
       animate={{ width: open ? 240 : 68 }}
       transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
-      className="flex flex-col h-full overflow-hidden shrink-0 z-10"
-      style={{ background: '#1c1917' }}
+      className="flex flex-col h-full overflow-hidden shrink-0 z-10 bg-white border-r border-gray-200"
     >
       {/* Logo */}
-      <div className="flex h-14 items-center px-4 border-b border-stone-800 shrink-0">
+      <div className="flex h-14 items-center px-4 border-b border-gray-200 shrink-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-500 shadow-sm">
-            <span className="text-base">🔥</span>
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-600 shadow-sm">
+            <Dumbbell className="h-4 w-4 text-white" />
           </div>
           <AnimatePresence initial={false}>
             {open && (
@@ -160,8 +163,8 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
                 className="overflow-hidden"
               >
                 <div className="whitespace-nowrap">
-                  <div className="text-base font-black text-orange-500">GymFlow</div>
-                  <div className="text-[10px] text-stone-400 leading-tight">FitZone Gyms</div>
+                  <div className="text-base font-black text-blue-600">GetFit</div>
+                  <div className="text-[10px] text-gray-400 leading-tight">Fitness Platform</div>
                 </div>
               </motion.div>
             )}
@@ -179,7 +182,7 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-stone-500"
+                  className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-gray-400"
                 >
                   {group.label}
                 </motion.p>
@@ -196,9 +199,9 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
 
       {/* User card at bottom */}
       {persona && (
-        <div className="border-t border-stone-800 px-3 py-3 shrink-0">
+        <div className="border-t border-gray-200 px-3 py-3 shrink-0 bg-white">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
               {persona.initials}
             </div>
             <AnimatePresence initial={false}>
@@ -210,8 +213,8 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
                   transition={{ duration: 0.2 }}
                   className="overflow-hidden min-w-0"
                 >
-                  <div className="whitespace-nowrap text-sm font-medium text-stone-200 leading-tight">{persona.name}</div>
-                  <div className="whitespace-nowrap text-xs text-stone-500 leading-tight">{persona.role}</div>
+                  <div className="whitespace-nowrap text-sm font-medium text-gray-900 leading-tight">{persona.name}</div>
+                  <div className="whitespace-nowrap text-xs text-gray-500 leading-tight">{persona.role}</div>
                 </motion.div>
               )}
             </AnimatePresence>

@@ -1,30 +1,21 @@
 import { useNavigate } from 'react-router-dom';
-import { Zap } from 'lucide-react';
 import { useAuthStore, type DemoRole } from '@/stores/authStore';
+import { LogOut } from 'lucide-react';
 
-const ROLE_BUTTONS: { key: DemoRole; label: string; active: string; inactive: string }[] = [
-  {
-    key: 'admin',
-    label: 'Admin',
-    active: 'bg-blue-600 text-white shadow-sm',
-    inactive: 'text-gray-600 hover:bg-gray-200',
-  },
-  {
-    key: 'trainer',
-    label: 'Trainer',
-    active: 'bg-green-600 text-white shadow-sm',
-    inactive: 'text-gray-600 hover:bg-gray-200',
-  },
-  {
-    key: 'member',
-    label: 'Member',
-    active: 'bg-purple-600 text-white shadow-sm',
-    inactive: 'text-gray-600 hover:bg-gray-200',
-  },
+const ROLE_CONFIG: { key: DemoRole; label: string; badge: string }[] = [
+  { key: 'admin', label: 'Admin', badge: 'bg-orange-200 text-orange-900' },
+  { key: 'trainer', label: 'Trainer', badge: 'bg-green-200 text-green-900' },
+  { key: 'member', label: 'Member', badge: 'bg-purple-200 text-purple-900' },
 ];
 
+const ROLE_LABELS: Record<DemoRole, string> = {
+  admin: 'Administrator',
+  trainer: 'Trainer',
+  member: 'Member',
+};
+
 export function DemoBar() {
-  const { demoRole, selectRole } = useAuthStore();
+  const { demoRole, selectRole, logout } = useAuthStore();
   const navigate = useNavigate();
 
   const handleRoleSwitch = (role: DemoRole) => {
@@ -32,42 +23,52 @@ export function DemoBar() {
     navigate('/dashboard');
   };
 
+  const handleExit = () => {
+    logout();
+    navigate('/demo');
+  };
+
   return (
-    <div className="flex h-10 shrink-0 items-center justify-between gap-3 border-b border-gray-200 bg-gray-100 px-4 z-20">
-      {/* Left: logo + demo badge */}
+    <div className="flex h-10 shrink-0 items-center justify-between gap-2 bg-orange-500 px-3 z-20">
+      {/* Left */}
       <div className="flex items-center gap-2 min-w-0">
-        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue-500 to-green-500">
-          <Zap className="h-3 w-3 text-white" />
-        </div>
-        <span className="text-xs font-semibold text-gray-700 hidden sm:inline">GymFlow</span>
-        <span className="text-xs text-gray-400 hidden sm:inline">·</span>
-        <span className="text-xs font-medium text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 whitespace-nowrap">
-          Demo Mode
-        </span>
+        <span className="text-sm">🔥</span>
+        <span className="text-xs font-bold text-white hidden sm:inline">GymFlow Demo</span>
+        {demoRole && (
+          <>
+            <span className="text-white/50 text-xs hidden sm:inline">|</span>
+            <span className="text-xs text-white/80 hidden sm:inline">
+              Role: <span className="font-semibold text-white">{ROLE_LABELS[demoRole]}</span>
+            </span>
+          </>
+        )}
       </div>
 
       {/* Center: role switcher */}
-      <div className="flex items-center gap-1 bg-gray-200 rounded-lg p-0.5">
-        {ROLE_BUTTONS.map((btn) => (
+      <div className="flex items-center gap-1">
+        {ROLE_CONFIG.map((r) => (
           <button
-            key={btn.key}
-            onClick={() => handleRoleSwitch(btn.key)}
-            className={`px-3 py-1 rounded-md text-xs font-semibold transition-all duration-150 ${
-              demoRole === btn.key ? btn.active : btn.inactive
+            key={r.key}
+            onClick={() => handleRoleSwitch(r.key)}
+            className={`px-3 py-0.5 rounded-full text-xs font-semibold transition-all ${
+              demoRole === r.key
+                ? 'bg-white text-orange-600 shadow-sm'
+                : 'bg-orange-400 text-white hover:bg-orange-300'
             }`}
           >
-            {btn.label}
+            {r.label}
           </button>
         ))}
       </div>
 
-      {/* Right: contact CTA */}
-      <a
-        href="mailto:hello@gymflow.in"
-        className="text-xs font-medium text-blue-600 hover:text-blue-700 transition-colors whitespace-nowrap hidden sm:inline"
+      {/* Right: exit */}
+      <button
+        onClick={handleExit}
+        className="flex items-center gap-1 text-xs text-white/80 hover:text-white transition-colors"
       >
-        Contact us to get started →
-      </a>
+        <LogOut className="h-3 w-3" />
+        <span className="hidden sm:inline">Exit</span>
+      </button>
     </div>
   );
 }

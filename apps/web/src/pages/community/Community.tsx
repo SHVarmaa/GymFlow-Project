@@ -1,174 +1,214 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
-import { Heart, MessageSquare, Send, Pin, MoreHorizontal } from 'lucide-react';
+import { Pin, ImagePlus } from 'lucide-react';
+import { MOCK_COMMUNITY_POSTS } from '@/lib/mockData';
 import { useAuthStore } from '@/stores/authStore';
-import { MOCK_COMMUNITY_POSTS, MOCK_POST_COMMENTS } from '@/lib/mockData';
-import { Avatar } from '@/components/ui/Avatar';
-import { Button } from '@/components/ui/Button';
 
-type PostType = (typeof MOCK_COMMUNITY_POSTS)[number];
+type ReactionType = 'fist' | 'fire' | 'heart' | 'clap';
 
-function PostComposer() {
-  const { user } = useAuthStore();
-  const [content, setContent] = useState('');
+const REACTIONS: { type: ReactionType; emoji: string; label: string }[] = [
+  { type: 'fist', emoji: '💪', label: 'Fist' },
+  { type: 'fire', emoji: '🔥', label: 'Fire' },
+  { type: 'heart', emoji: '❤️', label: 'Heart' },
+  { type: 'clap', emoji: '👏', label: 'Clap' },
+];
+
+type PostReactions = Record<ReactionType, number>;
+
+interface PostState {
+  reactions: PostReactions;
+  myReaction: ReactionType | null;
+}
+
+function getInitialReactions(likesCount: number): PostReactions {
+  return {
+    fist: Math.round(likesCount * 0.35),
+    fire: Math.round(likesCount * 0.28),
+    heart: Math.round(likesCount * 0.22),
+    clap: Math.round(likesCount * 0.15),
+  };
+}
+
+function PostCard({ post, state, onReact }: {
+  post: typeof MOCK_COMMUNITY_POSTS[0];
+  state: PostState;
+  onReact: (type: ReactionType) => void;
+}) {
+  const author = post.author as { id: string; firstName: string; lastName: string; role: string } | undefined;
+  const isStaff = author?.role === 'TRAINER' || author?.role === 'ORG_ADMIN';
+  const displayName = isStaff
+    ? `${author?.firstName ?? ''} ${author?.lastName ?? ''}`
+    : 'FitZone Member';
+  const roleLabel = author?.role === 'ORG_ADMIN'
+    ? 'Admin'
+    : author?.role === 'TRAINER'
+    ? 'Trainer'
+    : 'Member';
+
   return (
-    <div className="rounded-2xl bg-white border border-gray-100 shadow-sm p-4">
-      <div className="flex gap-3">
-        <Avatar firstName={user?.firstName} lastName={user?.lastName} size="sm" />
-        <div className="flex-1">
-          <textarea
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            placeholder="Share something with the gym community…"
-            rows={3}
-            className="w-full bg-transparent text-sm text-gray-900 placeholder:text-gray-400 resize-none focus:outline-none"
-          />
-          <div className="flex items-center justify-between mt-2 pt-2 border-t border-gray-100">
-            <span className="text-xs text-gray-400">Ctrl+Enter to post</span>
-            <Button size="sm" leftIcon={<Send className="h-3.5 w-3.5" />} disabled={!content.trim()} onClick={() => setContent('')}>
-              Post
-            </Button>
+    <div className={`rounded-2xl border bg-white shadow-sm transition-shadow hover:shadow-md ${
+      post.isPinned ? 'border-orange-300 ring-1 ring-orange-200' : 'border-orange-100'
+    }`}>
+      {post.isPinned && (
+        <div className="flex items-center gap-1.5 rounded-t-2xl bg-orange-50 px-4 py-2 border-b border-orange-100">
+          <Pin className="h-3 w-3 text-orange-500" />
+          <span className="text-xs font-semibold text-orange-600">Pinned Announcement</span>
+        </div>
+      )}
+      <div className="p-5">
+        {/* Author */}
+        <div className="flex items-center gap-3 mb-4">
+          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+            isStaff ? 'bg-orange-500 text-white' : 'bg-stone-200 text-stone-600'
+          }`}>
+            {isStaff ? `${author?.firstName?.[0] ?? ''}${author?.lastName?.[0] ?? ''}` : '?'}
           </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-semibold text-stone-900">{displayName}</span>
+              <span className={`text-[10px] font-semibold rounded-full px-2 py-0.5 ${
+                author?.role === 'ORG_ADMIN'
+                  ? 'bg-orange-100 text-orange-700'
+                  : author?.role === 'TRAINER'
+                  ? 'bg-green-100 text-green-700'
+                  : 'bg-stone-100 text-stone-600'
+              }`}>
+                {roleLabel}
+              </span>
+            </div>
+            <p className="text-xs text-stone-400">
+              {format(new Date(post.createdAt), 'MMM d, yyyy · h:mm a')}
+            </p>
+          </div>
+        </div>
+
+        {/* Content */}
+        <p className="text-sm text-stone-800 leading-relaxed mb-4">{post.content}</p>
+
+        {/* Reactions — NO comments */}
+        <div className="flex items-center gap-2 flex-wrap">
+          {REACTIONS.map((r) => {
+            const count = state.reactions[r.type];
+            const active = state.myReaction === r.type;
+            return (
+              <button
+                key={r.type}
+                onClick={() => onReact(r.type)}
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium border transition-all ${
+                  active
+                    ? 'bg-orange-100 border-orange-300 text-orange-700 shadow-sm'
+                    : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-orange-50 hover:border-orange-200'
+                }`}
+              >
+                <span className="text-base leading-none">{r.emoji}</span>
+                <span className="text-xs">{count}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
   );
 }
 
-function PostCard({ post }: { post: PostType }) {
-  const [liked, setLiked] = useState(post.isLiked);
-  const [likesCount, setLikesCount] = useState(post.likesCount);
-  const [commentsOpen, setCommentsOpen] = useState(false);
-  const [commentText, setCommentText] = useState('');
+export default function Community() {
+  const { demoRole } = useAuthStore();
+  const [postText, setPostText] = useState('');
+  const [postStates, setPostStates] = useState<Record<string, PostState>>(() =>
+    Object.fromEntries(
+      MOCK_COMMUNITY_POSTS.map((p) => [
+        p.id,
+        { reactions: getInitialReactions(p.likesCount), myReaction: p.isLiked ? 'fist' : null },
+      ])
+    )
+  );
 
-  const comments = MOCK_POST_COMMENTS[post.id] ?? [];
+  const handleReact = (postId: string, type: ReactionType) => {
+    setPostStates((prev) => {
+      const current = prev[postId];
+      const wasActive = current.myReaction === type;
+      const reactions = { ...current.reactions };
 
-  const handleLike = () => {
-    setLiked((v) => !v);
-    setLikesCount((c) => (liked ? c - 1 : c + 1));
+      if (current.myReaction) {
+        reactions[current.myReaction] = Math.max(0, reactions[current.myReaction] - 1);
+      }
+      if (!wasActive) {
+        reactions[type] = reactions[type] + 1;
+      }
+
+      return {
+        ...prev,
+        [postId]: {
+          reactions,
+          myReaction: wasActive ? null : type,
+        },
+      };
+    });
   };
 
+  const pinned = MOCK_COMMUNITY_POSTS.filter((p) => p.isPinned);
+  const regular = MOCK_COMMUNITY_POSTS.filter((p) => !p.isPinned);
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="rounded-2xl bg-white border border-gray-100 shadow-sm overflow-hidden"
-    >
-      <div className="p-5">
-        <div className="flex items-start gap-3 mb-3">
-          <Avatar
-            firstName={post.author?.firstName}
-            lastName={post.author?.lastName}
-            size="sm"
-          />
+    <div className="p-6 max-w-2xl mx-auto space-y-5">
+      <div className="flex items-center justify-between mb-2">
+        <h1 className="text-xl font-bold text-stone-900">Community Feed</h1>
+        <span className="text-xs text-stone-400 bg-stone-100 rounded-full px-3 py-1">Reactions only · No comments</span>
+      </div>
+
+      {/* Post Composer */}
+      <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm">
+        <div className="flex gap-3">
+          <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+            demoRole === 'admin' ? 'bg-orange-500 text-white'
+            : demoRole === 'trainer' ? 'bg-green-500 text-white'
+            : 'bg-stone-200 text-stone-600'
+          }`}>
+            {demoRole === 'admin' ? 'AS' : demoRole === 'trainer' ? 'PN' : '?'}
+          </div>
           <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-gray-900">
-                {post.author?.firstName} {post.author?.lastName}
-              </span>
-              <span className="text-xs text-gray-400">{format(new Date(post.createdAt), 'MMM d, h:mm a')}</span>
+            <textarea
+              value={postText}
+              onChange={(e) => setPostText(e.target.value)}
+              placeholder="Share something with the community..."
+              className="w-full resize-none rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-800 placeholder:text-stone-400 outline-none focus:border-orange-400 focus:bg-white transition-all"
+              rows={3}
+            />
+            <div className="mt-2 flex items-center justify-between">
+              <button className="flex items-center gap-1.5 text-xs text-stone-400 hover:text-orange-500 transition-colors">
+                <ImagePlus className="h-4 w-4" />
+                Add Photo
+              </button>
+              <button
+                disabled={!postText.trim()}
+                className="rounded-xl bg-orange-500 px-4 py-1.5 text-xs font-bold text-white hover:bg-orange-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Post
+              </button>
             </div>
-            <span className="text-xs text-gray-400 capitalize">
-              {post.author?.role?.toLowerCase().replace(/_/g, ' ')}
-            </span>
           </div>
-          <button className="text-gray-400 hover:text-gray-600 transition-colors">
-            <MoreHorizontal className="h-4 w-4" />
-          </button>
-        </div>
-
-        <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed mb-4">{post.content}</p>
-
-        <div className="flex items-center gap-4 pt-3 border-t border-gray-100">
-          <button
-            onClick={handleLike}
-            className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${liked ? 'text-red-500' : 'text-gray-400 hover:text-red-500'}`}
-          >
-            <Heart className={`h-4 w-4 ${liked ? 'fill-current' : ''}`} />
-            {likesCount}
-          </button>
-          <button
-            onClick={() => setCommentsOpen((v) => !v)}
-            className="flex items-center gap-1.5 text-sm font-medium text-gray-400 hover:text-blue-600 transition-colors"
-          >
-            <MessageSquare className="h-4 w-4" />
-            {post.commentsCount}
-          </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {commentsOpen && (
-          <motion.div
-            initial={{ height: 0 }}
-            animate={{ height: 'auto' }}
-            exit={{ height: 0 }}
-            className="overflow-hidden border-t border-gray-100"
-          >
-            <div className="p-4 space-y-3 bg-gray-50">
-              {comments.map((c) => (
-                <div key={c.id} className="flex gap-2.5">
-                  <Avatar firstName={c.author.firstName} lastName={c.author.lastName} size="xs" />
-                  <div className="flex-1 rounded-xl bg-white border border-gray-100 px-3 py-2">
-                    <p className="text-xs font-bold text-gray-900">{c.author.firstName} {c.author.lastName}</p>
-                    <p className="text-xs text-gray-600 mt-0.5">{c.content}</p>
-                  </div>
-                </div>
-              ))}
-              <div className="flex gap-2">
-                <input
-                  value={commentText}
-                  onChange={(e) => setCommentText(e.target.value)}
-                  placeholder="Write a comment…"
-                  className="flex-1 rounded-xl bg-white border border-gray-200 px-3 py-2 text-xs text-gray-700 placeholder:text-gray-400 focus:outline-none focus:border-blue-400"
-                />
-                <Button size="sm" leftIcon={<Send className="h-3.5 w-3.5" />} disabled={!commentText.trim()} onClick={() => setCommentText('')}>
-                  Send
-                </Button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
+      {/* Pinned posts */}
+      {pinned.map((post) => (
+        <PostCard
+          key={post.id}
+          post={post}
+          state={postStates[post.id]}
+          onReact={(type) => handleReact(post.id, type)}
+        />
+      ))}
 
-export default function Community() {
-  type PostWithPin = (typeof MOCK_COMMUNITY_POSTS)[number] & { isPinned?: boolean };
-  const pinnedPosts = (MOCK_COMMUNITY_POSTS as PostWithPin[]).filter((p) => p.isPinned);
-  const feedPosts = (MOCK_COMMUNITY_POSTS as PostWithPin[]).filter((p) => !p.isPinned);
-
-  return (
-    <div className="p-4 lg:p-6">
-      <div className="max-w-2xl mx-auto space-y-5">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">Community</h1>
-          <p className="text-sm text-gray-500 mt-0.5">Stay connected with your gym family</p>
-        </div>
-
-        <PostComposer />
-
-        {pinnedPosts.length > 0 && (
-          <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-600 uppercase tracking-wider">
-              <Pin className="h-3.5 w-3.5" /> Pinned announcements
-            </div>
-            {pinnedPosts.map((post) => (
-              <div key={post.id} className="rounded-2xl bg-amber-50 border border-amber-200 overflow-hidden">
-                <PostCard post={post} />
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className="space-y-4">
-          {feedPosts.map((post) => (
-            <PostCard key={post.id} post={post} />
-          ))}
-        </div>
-      </div>
+      {/* Regular posts */}
+      {regular.map((post) => (
+        <PostCard
+          key={post.id}
+          post={post}
+          state={postStates[post.id]}
+          onReact={(type) => handleReact(post.id, type)}
+        />
+      ))}
     </div>
   );
 }

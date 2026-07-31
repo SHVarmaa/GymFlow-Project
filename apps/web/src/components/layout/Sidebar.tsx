@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   LayoutDashboard,
   ScanLine,
@@ -8,21 +8,17 @@ import {
   TrendingUp,
   Camera,
   CreditCard,
-  Wallet,
-  MessageSquare,
-  BarChart3,
+  DollarSign,
+  Heart,
+  BarChart2,
   Settings,
   UserCheck,
+  Bell,
   ChevronRight,
-  Zap,
 } from 'lucide-react';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
 import { useAuth } from '@/hooks/useAuth';
 import { useAuthStore } from '@/stores/authStore';
 import type { Role } from '@gymflow/shared';
-
-const cn = (...args: Parameters<typeof clsx>) => twMerge(clsx(...args));
 
 interface NavItem {
   label: string;
@@ -38,88 +34,54 @@ interface NavGroup {
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    label: 'Overview',
+    label: 'OVERVIEW',
     items: [
-      { label: 'Dashboard', to: '/dashboard', icon: <LayoutDashboard className="h-4.5 w-4.5" /> },
-      { label: 'Attendance', to: '/attendance', icon: <ScanLine className="h-4.5 w-4.5" /> },
+      { label: 'Dashboard', to: '/dashboard', icon: <LayoutDashboard className="h-4 w-4" /> },
+      { label: 'Notifications', to: '/notifications', icon: <Bell className="h-4 w-4" /> },
     ],
   },
   {
-    label: 'Members',
+    label: 'MEMBERS',
     items: [
-      {
-        label: 'Members',
-        to: '/members',
-        icon: <Users className="h-4.5 w-4.5" />,
-        roles: ['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER', 'TRAINER'],
-      },
-      {
-        label: 'Trainers',
-        to: '/trainers',
-        icon: <UserCheck className="h-4.5 w-4.5" />,
-        roles: ['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER'],
-      },
+      { label: 'Members', to: '/members', icon: <Users className="h-4 w-4" />, roles: ['ORG_ADMIN', 'BRANCH_OWNER', 'TRAINER'] as Role[] },
+      { label: 'Attendance', to: '/attendance', icon: <ScanLine className="h-4 w-4" /> },
+      { label: 'Trainers', to: '/trainers', icon: <UserCheck className="h-4 w-4" />, roles: ['ORG_ADMIN', 'BRANCH_OWNER'] as Role[] },
     ],
   },
   {
-    label: 'Training',
+    label: 'FITNESS',
     items: [
-      { label: 'Workouts', to: '/workouts', icon: <Dumbbell className="h-4.5 w-4.5" /> },
-      { label: 'Progress', to: '/progress', icon: <TrendingUp className="h-4.5 w-4.5" /> },
-      { label: 'Transformation', to: '/transformation', icon: <Camera className="h-4.5 w-4.5" /> },
+      { label: 'Workouts', to: '/workouts', icon: <Dumbbell className="h-4 w-4" /> },
+      { label: 'My Progress', to: '/progress', icon: <TrendingUp className="h-4 w-4" /> },
+      { label: 'Body Transformation', to: '/transformation', icon: <Camera className="h-4 w-4" /> },
     ],
   },
   {
-    label: 'Finance',
+    label: 'COMMUNITY',
     items: [
-      {
-        label: 'Subscriptions',
-        to: '/subscriptions',
-        icon: <CreditCard className="h-4.5 w-4.5" />,
-        roles: ['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER'],
-      },
-      {
-        label: 'Payments',
-        to: '/payments',
-        icon: <Wallet className="h-4.5 w-4.5" />,
-        roles: ['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER'],
-      },
+      { label: 'Feed', to: '/community', icon: <Heart className="h-4 w-4" /> },
     ],
   },
   {
-    label: 'Community',
+    label: 'FINANCE',
     items: [
-      { label: 'Feed', to: '/community', icon: <MessageSquare className="h-4.5 w-4.5" /> },
+      { label: 'Subscriptions', to: '/subscriptions', icon: <CreditCard className="h-4 w-4" />, roles: ['ORG_ADMIN', 'BRANCH_OWNER'] as Role[] },
+      { label: 'Payments', to: '/payments', icon: <DollarSign className="h-4 w-4" />, roles: ['ORG_ADMIN', 'BRANCH_OWNER'] as Role[] },
+      { label: 'Reports', to: '/reports', icon: <BarChart2 className="h-4 w-4" />, roles: ['ORG_ADMIN', 'BRANCH_OWNER'] as Role[] },
     ],
   },
   {
-    label: 'Analytics',
+    label: 'SETTINGS',
     items: [
-      {
-        label: 'Reports',
-        to: '/reports',
-        icon: <BarChart3 className="h-4.5 w-4.5" />,
-        roles: ['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER'],
-      },
-    ],
-  },
-  {
-    label: 'System',
-    items: [
-      {
-        label: 'Settings',
-        to: '/settings',
-        icon: <Settings className="h-4.5 w-4.5" />,
-        roles: ['SUPER_ADMIN', 'ORG_ADMIN', 'BRANCH_OWNER'],
-      },
+      { label: 'Settings', to: '/settings', icon: <Settings className="h-4 w-4" />, roles: ['ORG_ADMIN', 'BRANCH_OWNER'] as Role[] },
     ],
   },
 ];
 
-const ROLE_BADGE: Record<string, { label: string; color: string }> = {
-  admin: { label: 'Admin', color: 'bg-blue-50 text-blue-700' },
-  trainer: { label: 'Trainer', color: 'bg-green-50 text-green-700' },
-  member: { label: 'Member', color: 'bg-purple-50 text-purple-700' },
+const ROLE_INFO: Record<string, { name: string; role: string; initials: string }> = {
+  admin: { name: 'Arjun Sharma', role: 'Org Admin', initials: 'AS' },
+  trainer: { name: 'Priya Nair', role: 'Trainer', initials: 'PN' },
+  member: { name: 'Rahul Verma', role: 'Member', initials: 'RV' },
 };
 
 interface SidebarProps {
@@ -129,28 +91,21 @@ interface SidebarProps {
 
 function NavItemComp({ item, open }: { item: NavItem; open: boolean }) {
   const location = useLocation();
-  const isActive = item.to === '/dashboard'
-    ? location.pathname === '/dashboard'
-    : location.pathname.startsWith(item.to);
+  const isActive =
+    item.to === '/dashboard'
+      ? location.pathname === '/dashboard'
+      : location.pathname.startsWith(item.to);
 
   return (
     <NavLink
       to={item.to}
-      className={cn(
-        'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150',
+      className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
         isActive
-          ? 'bg-blue-50 text-blue-700'
-          : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-      )}
+          ? 'bg-orange-500 text-white font-semibold'
+          : 'text-stone-400 hover:bg-stone-800 hover:text-white'
+      }`}
     >
-      {isActive && (
-        <motion.div
-          layoutId="sidebar-active"
-          className="absolute inset-0 rounded-xl bg-blue-50 border border-blue-100"
-          transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
-        />
-      )}
-      <span className="relative z-10 shrink-0">{item.icon}</span>
+      <span className="shrink-0">{item.icon}</span>
       <AnimatePresence initial={false}>
         {open && (
           <motion.span
@@ -158,14 +113,14 @@ function NavItemComp({ item, open }: { item: NavItem; open: boolean }) {
             animate={{ opacity: 1, width: 'auto' }}
             exit={{ opacity: 0, width: 0 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 overflow-hidden whitespace-nowrap"
+            className="overflow-hidden whitespace-nowrap"
           >
             {item.label}
           </motion.span>
         )}
       </AnimatePresence>
       {isActive && open && (
-        <ChevronRight className="relative z-10 ml-auto h-3.5 w-3.5 text-blue-500" />
+        <ChevronRight className="ml-auto h-3.5 w-3.5 text-white/70 shrink-0" />
       )}
     </NavLink>
   );
@@ -180,19 +135,20 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
     items: group.items.filter((item) => !item.roles || isAuthorized(item.roles)),
   })).filter((group) => group.items.length > 0);
 
-  const roleBadge = demoRole ? ROLE_BADGE[demoRole] : null;
+  const persona = demoRole ? ROLE_INFO[demoRole] : null;
 
   return (
     <motion.aside
       animate={{ width: open ? 240 : 68 }}
       transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
-      className="flex flex-col h-full bg-white border-r border-gray-200 overflow-hidden shrink-0 z-10"
+      className="flex flex-col h-full overflow-hidden shrink-0 z-10"
+      style={{ background: '#1c1917' }}
     >
       {/* Logo */}
-      <div className="flex h-14 items-center px-4 border-b border-gray-100 shrink-0">
+      <div className="flex h-14 items-center px-4 border-b border-stone-800 shrink-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-green-500 shadow-sm">
-            <Zap className="h-4 w-4 text-white" />
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-500 shadow-sm">
+            <span className="text-base">🔥</span>
           </div>
           <AnimatePresence initial={false}>
             {open && (
@@ -203,7 +159,10 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
                 transition={{ duration: 0.2 }}
                 className="overflow-hidden"
               >
-                <span className="whitespace-nowrap text-base font-bold text-gray-900">GymFlow</span>
+                <div className="whitespace-nowrap">
+                  <div className="text-base font-black text-orange-500">GymFlow</div>
+                  <div className="text-[10px] text-stone-400 leading-tight">FitZone Gyms</div>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -211,7 +170,7 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-3 px-2 space-y-5">
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-3 px-2 space-y-4">
         {filteredGroups.map((group) => (
           <div key={group.label}>
             <AnimatePresence initial={false}>
@@ -220,7 +179,7 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-widest text-gray-400"
+                  className="mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest text-stone-500"
                 >
                   {group.label}
                 </motion.p>
@@ -235,22 +194,29 @@ export function Sidebar({ open, onClose: _onClose }: SidebarProps) {
         ))}
       </nav>
 
-      {/* Role badge at bottom */}
-      {roleBadge && (
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="px-4 py-3 border-t border-gray-100"
-            >
-              <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${roleBadge.color}`}>
-                {roleBadge.label} demo
-              </span>
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* User card at bottom */}
+      {persona && (
+        <div className="border-t border-stone-800 px-3 py-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xs font-bold text-white">
+              {persona.initials}
+            </div>
+            <AnimatePresence initial={false}>
+              {open && (
+                <motion.div
+                  initial={{ opacity: 0, width: 0 }}
+                  animate={{ opacity: 1, width: 'auto' }}
+                  exit={{ opacity: 0, width: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden min-w-0"
+                >
+                  <div className="whitespace-nowrap text-sm font-medium text-stone-200 leading-tight">{persona.name}</div>
+                  <div className="whitespace-nowrap text-xs text-stone-500 leading-tight">{persona.role}</div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
       )}
     </motion.aside>
   );

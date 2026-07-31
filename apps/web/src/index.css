@@ -6,6 +6,7 @@
 
 :root {
   color-scheme: light;
+  font-family: 'Inter', sans-serif;
 }
 
 * {
@@ -13,8 +14,8 @@
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background: #faf9f7;
+  color: #1c1917;
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -36,4 +37,35 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 0, 0, 0.2);
+}
+
+@keyframes flame {
+  0%, 100% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.1) rotate(2deg); }
+}
+
+.animate-flame {
+  animation: flame 1.5s ease-in-out infinite;
+}
+
+@keyframes countup {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-countup {
+  animation: countup 0.5s ease-out forwards;
+}
+
+@keyframes ring-fill {
+  from { stroke-dashoffset: 999; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.15s ease-out;
 }

@@ -493,3 +493,86 @@ export const MOCK_MEMBER_GROWTH = Array.from({ length: 12 }, (_, i) => ({
   count: 90 + i * 5 + Math.floor(Math.random() * 8),
   new: 4 + Math.floor(Math.random() * 8),
 }));
+
+// ─── Streaks ──────────────────────────────────────────────────────────────────
+
+export const MOCK_STREAKS = [
+  { memberId: '3', currentStreak: 21, longestStreak: 35, lastWorkout: '2026-07-30', weeklyGoal: 5, weekCompleted: 4 },
+  { memberId: '4', currentStreak: 14, longestStreak: 22, lastWorkout: '2026-07-30', weeklyGoal: 4, weekCompleted: 3 },
+  { memberId: '5', currentStreak: 30, longestStreak: 45, lastWorkout: '2026-07-30', weeklyGoal: 5, weekCompleted: 5 },
+  { memberId: '6', currentStreak: 7, longestStreak: 14, lastWorkout: '2026-07-29', weeklyGoal: 3, weekCompleted: 3 },
+  { memberId: '7', currentStreak: 0, longestStreak: 8, lastWorkout: '2026-07-20', weeklyGoal: 4, weekCompleted: 0 },
+  { memberId: '8', currentStreak: 45, longestStreak: 60, lastWorkout: '2026-07-30', weeklyGoal: 6, weekCompleted: 6 },
+  { memberId: '9', currentStreak: 3, longestStreak: 10, lastWorkout: '2026-07-29', weeklyGoal: 3, weekCompleted: 2 },
+  { memberId: '10', currentStreak: 18, longestStreak: 25, lastWorkout: '2026-07-30', weeklyGoal: 5, weekCompleted: 4 },
+  { memberId: '11', currentStreak: 0, longestStreak: 5, lastWorkout: '2026-07-15', weeklyGoal: 2, weekCompleted: 0 },
+  { memberId: '12', currentStreak: 12, longestStreak: 20, lastWorkout: '2026-07-30', weeklyGoal: 4, weekCompleted: 3 },
+  { memberId: '13', currentStreak: 9, longestStreak: 15, lastWorkout: '2026-07-30', weeklyGoal: 3, weekCompleted: 3 },
+  { memberId: '14', currentStreak: 25, longestStreak: 28, lastWorkout: '2026-07-30', weeklyGoal: 5, weekCompleted: 5 },
+];
+
+// ─── Client Arrivals ──────────────────────────────────────────────────────────
+
+export const MOCK_CLIENT_ARRIVALS = [
+  { memberId: '4', name: 'Preethi Sharma', checkInTime: '08:42 AM', streak: 14, checkedIn: true },
+  { memberId: '5', name: 'Vikram Singh', checkInTime: '09:15 AM', streak: 30, checkedIn: true },
+  { memberId: '6', name: 'Ananya Krishnan', checkInTime: '09:32 AM', streak: 7, checkedIn: true },
+  { memberId: '10', name: 'Deepa Menon', checkInTime: '10:05 AM', streak: 18, checkedIn: true },
+  { memberId: '12', name: 'Rajan Pillai', checkInTime: '10:22 AM', streak: 12, checkedIn: true },
+  { memberId: '8', name: 'Meera Iyer', checkInTime: null, streak: 45, checkedIn: false },
+  { memberId: '9', name: 'Rohan Gupta', checkInTime: null, streak: 3, checkedIn: false },
+  { memberId: '14', name: 'Pooja Saxena', checkInTime: null, streak: 25, checkedIn: false },
+];
+
+// ─── Achievements ─────────────────────────────────────────────────────────────
+
+export const MOCK_ACHIEVEMENTS = [
+  { id: 'ach1', title: 'First Workout', description: 'Completed your very first session', icon: '🏋️', unlockedAt: '2023-08-02', memberId: '3', tier: 'bronze' as const },
+  { id: 'ach2', title: '7-Day Streak', description: 'Worked out 7 days in a row', icon: '🔥', unlockedAt: '2023-08-09', memberId: '3', tier: 'silver' as const },
+  { id: 'ach3', title: '30-Day Streak', description: 'Maintained a 30-day workout streak', icon: '💪', unlockedAt: '2023-09-01', memberId: '3', tier: 'gold' as const },
+  { id: 'ach4', title: '50 Sessions', description: 'Completed 50 workout sessions', icon: '🏆', unlockedAt: '2024-01-15', memberId: '3', tier: 'gold' as const },
+  { id: 'ach5', title: '100kg Bench', description: 'Bench pressed 100kg', icon: '🦁', unlockedAt: null, memberId: '3', tier: 'gold' as const },
+  { id: 'ach6', title: '6-Month Member', description: 'Been a member for 6 months', icon: '⭐', unlockedAt: '2024-02-01', memberId: '3', tier: 'silver' as const },
+];
+
+// ─── Workout Log (in-progress) ────────────────────────────────────────────────
+
+export const MOCK_WORKOUT_LOG = {
+  sessionId: 'live-session-1',
+  templateName: 'Push Day',
+  startedAt: new Date().toISOString(),
+  exercises: [
+    {
+      exerciseId: 'ex1',
+      name: 'Bench Press',
+      muscleGroup: 'CHEST',
+      sets: [
+        { setNum: 1, targetReps: 10, actualReps: 10, weight: 80, completed: true },
+        { setNum: 2, targetReps: 8, actualReps: 8, weight: 85, completed: true },
+        { setNum: 3, targetReps: 6, actualReps: 0, weight: 90, completed: false },
+      ],
+    },
+    {
+      exerciseId: 'ex5',
+      name: 'Shoulder Press',
+      muscleGroup: 'SHOULDERS',
+      sets: [
+        { setNum: 1, targetReps: 10, actualReps: 0, weight: 60, completed: false },
+        { setNum: 2, targetReps: 8, actualReps: 0, weight: 65, completed: false },
+      ],
+    },
+  ],
+};
+
+// ─── Trainer Clients ──────────────────────────────────────────────────────────
+
+export const MOCK_TRAINER_CLIENTS = [
+  { id: 'tc1', firstName: 'Preethi', lastName: 'Sharma', email: 'preethi@gmail.com', streak: 14, plan: 'Annual', lastSeen: '2026-07-30', checkedInToday: true },
+  { id: 'tc2', firstName: 'Vikram', lastName: 'Singh', email: 'vikram@gmail.com', streak: 30, plan: 'Quarterly', lastSeen: '2026-07-30', checkedInToday: true },
+  { id: 'tc3', firstName: 'Ananya', lastName: 'Krishnan', email: 'ananya@gmail.com', streak: 7, plan: 'Monthly', lastSeen: '2026-07-30', checkedInToday: true },
+  { id: 'tc4', firstName: 'Deepa', lastName: 'Menon', email: 'deepa@gmail.com', streak: 18, plan: 'Annual', lastSeen: '2026-07-30', checkedInToday: true },
+  { id: 'tc5', firstName: 'Rajan', lastName: 'Pillai', email: 'rajan@gmail.com', streak: 12, plan: 'Quarterly', lastSeen: '2026-07-30', checkedInToday: true },
+  { id: 'tc6', firstName: 'Meera', lastName: 'Iyer', email: 'meera@gmail.com', streak: 45, plan: 'Annual', lastSeen: '2026-07-29', checkedInToday: false },
+  { id: 'tc7', firstName: 'Rohan', lastName: 'Gupta', email: 'rohan@gmail.com', streak: 3, plan: 'Monthly', lastSeen: '2026-07-29', checkedInToday: false },
+  { id: 'tc8', firstName: 'Pooja', lastName: 'Saxena', email: 'pooja@gmail.com', streak: 25, plan: 'Quarterly', lastSeen: '2026-07-30', checkedInToday: false },
+];

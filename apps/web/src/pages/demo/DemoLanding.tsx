@@ -1,181 +1,143 @@
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Zap, Shield, Dumbbell, Users, ArrowRight, Check } from 'lucide-react';
-import { useAuthStore, type DemoRole } from '@/stores/authStore';
+import { Shield, Users, User, ChevronRight, Dumbbell } from 'lucide-react';
+import { useAuthStore } from '@/stores/authStore';
+import type { DemoRole } from '@/stores/authStore';
 
-const ROLES: {
-  key: DemoRole;
-  title: string;
-  subtitle: string;
-  icon: React.ReactNode;
-  color: string;
-  borderHover: string;
-  iconBg: string;
-  pill: string;
-  features: string[];
-}[] = [
-  {
-    key: 'admin',
-    title: 'Admin',
-    subtitle: 'Arjun Sharma · FitZone Gyms',
-    icon: <Shield className="h-7 w-7" />,
-    color: 'text-blue-600',
-    borderHover: 'hover:border-blue-300 hover:shadow-blue-100',
-    iconBg: 'bg-blue-50 text-blue-600',
-    pill: 'bg-blue-50 text-blue-700',
-    features: [
-      'Full member management',
-      'Payment & revenue tracking',
-      'Analytics & reports',
-      'Settings & plan configuration',
-    ],
-  },
-  {
-    key: 'trainer',
-    title: 'Trainer',
-    subtitle: 'Priya Nair · Senior Trainer',
-    icon: <Dumbbell className="h-7 w-7" />,
-    color: 'text-green-600',
-    borderHover: 'hover:border-green-300 hover:shadow-green-100',
-    iconBg: 'bg-green-50 text-green-600',
-    pill: 'bg-green-50 text-green-700',
-    features: [
-      'Member attendance tracking',
-      'Workout template creation',
-      'Member progress monitoring',
-      'Community engagement',
-    ],
-  },
-  {
-    key: 'member',
-    title: 'Member',
-    subtitle: 'Rahul Verma · Annual Plan',
-    icon: <Users className="h-7 w-7" />,
-    color: 'text-purple-600',
-    borderHover: 'hover:border-purple-300 hover:shadow-purple-100',
-    iconBg: 'bg-purple-50 text-purple-600',
-    pill: 'bg-purple-50 text-purple-700',
-    features: [
-      'Personal workout tracking',
-      'Progress & body measurements',
-      'Transformation photos',
-      'Community feed',
-    ],
-  },
-];
+const GYM_HERO = 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80';
 
 export default function DemoLanding() {
-  const navigate = useNavigate();
   const { selectRole } = useAuthStore();
+  const navigate = useNavigate();
 
-  const handleSelect = (role: DemoRole) => {
+  const handleRole = (role: DemoRole) => {
     selectRole(role);
     navigate('/dashboard');
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white flex flex-col">
-      {/* Header */}
-      <header className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-white/80 backdrop-blur-sm sticky top-0 z-10">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-green-500 shadow-sm">
-            <Zap className="h-4.5 w-4.5 text-white" />
+    <div className="flex h-screen w-full overflow-hidden bg-white">
+      {/* Left: Hero Image */}
+      <div className="relative hidden lg:flex w-1/2 flex-col justify-end">
+        <img
+          src={GYM_HERO}
+          alt="Gym"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        {/* Dark gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        {/* Logo + tagline over image */}
+        <div className="relative z-10 p-12">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 shadow-lg">
+              <Dumbbell className="h-5 w-5 text-white" />
+            </div>
+            <span className="text-3xl font-black text-white">GymFlow</span>
           </div>
-          <span className="text-lg font-bold text-gray-900">GymFlow</span>
-        </div>
-        <a
-          href="mailto:hello@gymflow.in"
-          className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
-        >
-          Contact us →
-        </a>
-      </header>
-
-      {/* Hero */}
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14 max-w-2xl"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-1.5 text-sm font-medium text-blue-700 mb-6">
-            <Zap className="h-3.5 w-3.5" />
-            Interactive Demo
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 leading-tight mb-4">
-            Experience GymFlow
-            <br />
-            <span className="bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
-              as any role
-            </span>
-          </h1>
-          <p className="text-lg text-gray-500 max-w-lg mx-auto">
-            Explore the full GymFlow platform with realistic mock data. Pick a role below to get started — no account needed.
+          <h2 className="text-4xl font-bold text-white leading-tight mb-3">
+            Train Smart.<br />Track Everything.<br />Grow Together.
+          </h2>
+          <p className="text-white/70 text-lg">
+            Enterprise gym management — streaks, workouts, community, all in one place.
           </p>
-        </motion.div>
-
-        {/* Role Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
-          {ROLES.map((role, i) => (
-            <motion.div
-              key={role.key}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 + i * 0.1, duration: 0.4 }}
-              className={`group relative bg-white rounded-2xl border-2 border-gray-100 p-7 cursor-pointer transition-all duration-300 hover:shadow-xl ${role.borderHover}`}
-              onClick={() => handleSelect(role.key)}
-            >
-              {/* Icon */}
-              <div className={`inline-flex items-center justify-center h-14 w-14 rounded-2xl mb-5 ${role.iconBg}`}>
-                {role.icon}
-              </div>
-
-              {/* Title */}
-              <div className="mb-1">
-                <span className={`text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full ${role.pill}`}>
-                  {role.key}
-                </span>
-              </div>
-              <h2 className="text-2xl font-bold text-gray-900 mt-3 mb-0.5">{role.title}</h2>
-              <p className="text-sm text-gray-400 mb-5">{role.subtitle}</p>
-
-              {/* Features */}
-              <ul className="space-y-2.5 mb-7">
-                {role.features.map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-sm text-gray-600">
-                    <Check className={`h-4 w-4 shrink-0 ${role.color}`} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA */}
-              <button
-                className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 px-4 text-sm font-semibold transition-all duration-200 border-2 ${
-                  role.key === 'admin'
-                    ? 'border-blue-200 text-blue-700 bg-blue-50 hover:bg-blue-600 hover:text-white hover:border-blue-600'
-                    : role.key === 'trainer'
-                    ? 'border-green-200 text-green-700 bg-green-50 hover:bg-green-600 hover:text-white hover:border-green-600'
-                    : 'border-purple-200 text-purple-700 bg-purple-50 hover:bg-purple-600 hover:text-white hover:border-purple-600'
-                }`}
-              >
-                Explore as {role.title}
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </motion.div>
-          ))}
         </div>
+      </div>
 
-        {/* Footer note */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="mt-12 text-sm text-gray-400 text-center"
-        >
-          All data is simulated — no real API calls are made in this demo.
-        </motion.p>
+      {/* Right: Role selector */}
+      <div className="flex w-full lg:w-1/2 flex-col items-center justify-center bg-[#faf9f7] px-8 py-12 overflow-y-auto">
+        <div className="w-full max-w-md">
+          {/* Mobile logo */}
+          <div className="flex items-center gap-2 mb-8 lg:hidden">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-500">
+              <Dumbbell className="h-4 w-4 text-white" />
+            </div>
+            <span className="text-2xl font-black text-stone-900">GymFlow</span>
+          </div>
+
+          <h1 className="text-3xl font-bold text-stone-900 mb-1">Welcome to GymFlow</h1>
+          <p className="text-stone-500 mb-8">Select your role to explore the demo</p>
+
+          <div className="flex flex-col gap-4">
+            {/* Admin Card */}
+            <button
+              onClick={() => handleRole('admin')}
+              className="group w-full text-left rounded-2xl border border-orange-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-orange-400 transition-all"
+              style={{ borderLeft: '4px solid #f97316' }}
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-100">
+                  <Shield className="h-6 w-6 text-orange-600" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-base font-semibold text-stone-900">Arjun Sharma</span>
+                    <span className="inline-flex items-center rounded-full bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-700">Org Admin</span>
+                  </div>
+                  <p className="text-sm text-stone-500 mt-0.5">Full platform access — members, finances, reports & settings</p>
+                </div>
+                <ChevronRight className="h-5 w-5 text-orange-400 group-hover:translate-x-1 transition-transform shrink-0" />
+              </div>
+              <div className="mt-4">
+                <div className="rounded-xl bg-orange-500 px-4 py-2.5 text-center text-sm font-semibold text-white group-hover:bg-orange-600 transition-colors">
+                  Sign in as Administrator →
+                </div>
+              </div>
+            </button>
+
+            {/* Trainer Card */}
+            <button
+              onClick={() => handleRole('trainer')}
+              className="group w-full text-left rounded-2xl border border-green-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-green-400 transition-all"
+              style={{ borderLeft: '4px solid #16a34a' }}
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-100">
+                  <Users className="h-6 w-6 text-green-600" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-base font-semibold text-stone-900">Priya Nair</span>
+                    <span className="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-700">Certified Trainer</span>
+                  </div>
+                  <p className="text-sm text-stone-500 mt-0.5">Manage 8 clients, track workouts, monitor arrivals & streaks</p>
+                </div>
+                <ChevronRight className="h-5 w-5 text-green-400 group-hover:translate-x-1 transition-transform shrink-0" />
+              </div>
+              <div className="mt-4">
+                <div className="rounded-xl bg-green-600 px-4 py-2.5 text-center text-sm font-semibold text-white group-hover:bg-green-700 transition-colors">
+                  Sign in as Trainer →
+                </div>
+              </div>
+            </button>
+
+            {/* Member Card */}
+            <button
+              onClick={() => handleRole('member')}
+              className="group w-full text-left rounded-2xl border border-purple-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-purple-400 transition-all"
+              style={{ borderLeft: '4px solid #7c3aed' }}
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-100">
+                  <User className="h-6 w-6 text-purple-600" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-base font-semibold text-stone-900">Rahul Verma</span>
+                    <span className="inline-flex items-center rounded-full bg-purple-100 px-2 py-0.5 text-xs font-semibold text-purple-700">Premium Member</span>
+                  </div>
+                  <p className="text-sm text-stone-500 mt-0.5">Your fitness journey — workouts, streaks, progress & community</p>
+                </div>
+                <ChevronRight className="h-5 w-5 text-purple-400 group-hover:translate-x-1 transition-transform shrink-0" />
+              </div>
+              <div className="mt-4">
+                <div className="rounded-xl bg-purple-600 px-4 py-2.5 text-center text-sm font-semibold text-white group-hover:bg-purple-700 transition-colors">
+                  Sign in as Member →
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <p className="mt-6 text-center text-xs text-stone-400">No password required for this demo</p>
+        </div>
       </div>
     </div>
   );

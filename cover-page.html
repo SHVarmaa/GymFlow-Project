@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GetFit — Product Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #d0d0d0;
+      display: flex;
+      justify-content: center;
+      padding: 52px 20px;
+    }
+
+    /* ── Page shell ── */
+    .page {
+      width: 794px;
+      min-height: 1123px;
+      background: #ffffff;
+      box-shadow: 0 32px 100px rgba(0,0,0,0.26), 0 6px 18px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Bars ── */
+    .top-bar {
+      height: 3px;
+      background: #080808;
+      flex-shrink: 0;
+    }
+    .bottom-bar {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #999 40%, #080808 100%);
+      flex-shrink: 0;
+    }
+
+    /* ── Giant background monogram ── */
+    .bg-g {
+      position: absolute;
+      right: -140px;
+      top: 60px;
+      font-family: 'Playfair Display', serif;
+      font-size: 860px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(0,0,0,0.04);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    /* ── Corner brackets ── */
+    .bracket {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      z-index: 3;
+    }
+    .b-tl { top: 20px; left: 20px;
+      border-top: 1px solid rgba(0,0,0,0.16);
+      border-left: 1px solid rgba(0,0,0,0.16); }
+    .b-tr { top: 20px; right: 20px;
+      border-top: 1px solid rgba(0,0,0,0.16);
+      border-right: 1px solid rgba(0,0,0,0.16); }
+    .b-bl { bottom: 20px; left: 20px;
+      border-bottom: 1px solid rgba(0,0,0,0.16);
+      border-left: 1px solid rgba(0,0,0,0.16); }
+    .b-br { bottom: 20px; right: 20px;
+      border-bottom: 1px solid rgba(0,0,0,0.16);
+      border-right: 1px solid rgba(0,0,0,0.16); }
+
+    /* ── Left accent line ── */
+    .left-accent {
+      position: absolute;
+      left: 54px;
+      top: 80px;
+      bottom: 80px;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,0.08) 15%,
+        rgba(0,0,0,0.08) 85%,
+        transparent 100%
+      );
+      z-index: 1;
+    }
+
+    /* ── Vertical side text (right) ── */
+    .side-text {
+      position: absolute;
+      right: 30px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7.5px;
+      font-weight: 300;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.13);
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    /* ── Inner content ── */
+    .inner {
+      flex: 1;
+      padding: 68px 72px 0 82px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header strip */
+    .header-strip {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .header-rule {
+      width: 46%;
+      height: 1px;
+      background: #ddd;
+      margin-top: 8px;
+    }
+    .header-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 4.5px;
+      text-transform: uppercase;
+      color: #bbb;
+      text-align: right;
+      line-height: 1.9;
+    }
+
+    /* Hero title block */
+    .title-gap { flex: 0 0 118px; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 172px;
+      line-height: 0.86;
+      letter-spacing: -6px;
+    }
+    .w-get {
+      font-style: italic;
+      font-weight: 400;
+      color: #c2c2c2;
+    }
+    .w-fit {
+      font-style: normal;
+      font-weight: 900;
+      color: #080808;
+    }
+
+    /* Rule after title */
+    .title-rule {
+      margin-top: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, #e0e0e0 0%, transparent 80%);
+    }
+
+    /* Enterprise / doc sub-line */
+    .sub-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .sub-main {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      color: #555;
+    }
+    .sub-sep {
+      width: 4px;
+      height: 4px;
+      background: #ccc;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+    .sub-secondary {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5px;
+      font-weight: 300;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #bbb;
+    }
+
+    /* Tagline */
+    .tagline-gap { flex: 0 0 88px; }
+    .tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15.5px;
+      font-weight: 200;
+      line-height: 2;
+      color: #909090;
+      max-width: 400px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Meta pills */
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      border: 1px solid #efefef;
+      border-radius: 2px;
+      padding: 11px 22px;
+    }
+    .pill-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 6.5px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 5px;
+    }
+    .pill-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: #3c3c3c;
+      letter-spacing: 0.2px;
+    }
+
+    /* Spacer before footer */
+    .stretch { flex: 1; }
+
+    /* Footer */
+    .footer-rule {
+      margin: 0 72px 0 82px;
+      height: 1px;
+      background: #eeeeee;
+    }
+    .footer {
+      padding: 22px 72px 34px 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-left {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 7.5px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ccc;
+    }
+    .footer-right {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: #c8c8c8;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { box-shadow: none; width: 100%; min-height: 100vh; }
+      @page { size: A4 portrait; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Structural elements -->
+  <div class="bracket b-tl"></div>
+  <div class="bracket b-tr"></div>
+  <div class="bracket b-bl"></div>
+  <div class="bracket b-br"></div>
+  <div class="left-accent"></div>
+  <div class="side-text">Multi-Tenant · Gym Management · SaaS Platform</div>
+
+  <!-- Background monogram -->
+  <div class="bg-g">G</div>
+
+  <div class="top-bar"></div>
+
+  <div class="inner">
+
+    <!-- Top header -->
+    <div class="header-strip">
+      <div class="header-rule"></div>
+      <div class="header-label">
+        GetFit Enterprise<br/>
+        October 2026
+      </div>
+    </div>
+
+    <!-- Space before title -->
+    <div class="title-gap"></div>
+
+    <!-- Hero display title -->
+    <div class="hero-title">
+      <span class="w-get">Get</span><span class="w-fit">Fit</span>
+    </div>
+
+    <!-- Thin rule -->
+    <div class="title-rule"></div>
+
+    <!-- Sub-label row -->
+    <div class="sub-row">
+      <span class="sub-main">Enterprise</span>
+      <div class="sub-sep"></div>
+      <span class="sub-secondary">Product Documentation</span>
+    </div>
+
+    <!-- Space before tagline -->
+    <div class="tagline-gap"></div>
+
+    <!-- Tagline -->
+    <p class="tagline">
+      An AI-powered, multi-tenant gym<br/>
+      management SaaS platform for<br/>
+      Web, iOS &amp; Android.
+    </p>
+
+    <!-- Metadata -->
+    <div class="meta-row">
+      <div class="pill">
+        <div class="pill-label">Platform</div>
+        <div class="pill-value">Web · iOS · Android</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">Hosting</div>
+        <div class="pill-value">Zoho Catalyst</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">Version</div>
+        <div class="pill-value">v1.0.0 — 2026</div>
+      </div>
+      <div class="pill">
+        <div class="pill-label">Classification</div>
+        <div class="pill-value">Internal Use Only</div>
+      </div>
+    </div>
+
+    <div class="stretch"></div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-rule"></div>
+  <div class="footer">
+    <div class="footer-left">GymFlow &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; 2026</div>
+    <div class="footer-right">Built with precision.</div>
+  </div>
+
+  <div class="bottom-bar"></div>
+
+</div>
+</body>
+</html>
